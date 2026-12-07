@@ -146,7 +146,7 @@ const GallerySidewaysColourRun = ({
                     </span>
                   ) : (
                     <span className="rounded-full bg-accent/10 border border-accent/20 px-3 py-1 text-[10px] font-semibold tracking-widest uppercase text-accent">
-                      Available
+                      Inquire for availability
                     </span>
                   )}
                 </div>
@@ -234,7 +234,7 @@ const GallerySidewaysColourRun = ({
                       </span>
                     ) : (
                       <span className="inline-block rounded-full bg-accent/10 border border-accent/20 px-3 py-1 text-xs font-semibold tracking-widest uppercase text-accent">
-                        Available
+                        Inquire for availability
                       </span>
                     )}
                   </div>
