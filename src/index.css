@@ -12,13 +12,13 @@
 :root {
   --primary-cta: #7a1c2e;
   --primary-cta-text: #fdfbf7;
-  --secondary-cta: #f2efe9;
-  --secondary-cta-text: #6d6c69;
+  --secondary-cta: #f4efe6;
+  --secondary-cta-text: #1a1a1a;
   --background-accent: #7a1c2e;
 
   --background: #fdfbf7;
   --foreground: #1a1a1a;
-  --card: #e7e5e2;
+  --card: #f4efe6;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -26,55 +26,54 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #e7e5e2;
-  --muted-foreground: #51504f;
+  --muted: #f4efe6;
+  --muted-foreground: #666460;
   --accent: var(--background-accent);
   --accent-foreground: #fdfbf7;
-  --deep: #141414;
-  --deep-foreground: #a4a4a4;
-  --destructive: #f26a1b;
-  --destructive-foreground: #0b0b0c;
-  --border: #d2d1cd;
-  --input: #d2d1cd;
+  --deep: #fdfbf7;
+  --deep-foreground: #1a1a1a;
+  --destructive: #b91c1c;
+  --destructive-foreground: #fdfbf7;
+  --border: #e6e2d9;
+  --input: #e6e2d9;
   --ring: var(--primary-cta);
 
-  --font-heading: "Cormorant Garamond", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: "Lora", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-label: "Mona Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-accent: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --heading-weight: 800;
-  --heading-tracking: -0.01em;
-  --heading-leading: 0.9;
-  --text-display: clamp(3rem, 1.8rem + 5.2vw, 6.625rem);
-  --text-h1: clamp(2.75rem, 1.6rem + 4.4vw, 5.33rem);
-  --text-h2: clamp(2rem, 1.5rem + 2.1vw, 3.25rem);
-  --text-h3: clamp(1.5rem, 1.3rem + 0.9vw, 2.17rem);
-  --text-body-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
-  --text-body: clamp(0.9375rem, 0.92rem + 0.08vw, 1rem);
-  --text-small: clamp(0.8125rem, 0.8rem + 0.06vw, 0.875rem);
-  --text-label: 0.6875rem;
-  --label-tracking: 0.04em;
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Lora", Georgia, serif;
+  --font-label: "Mona Sans", -apple-system, sans-serif;
+  --font-accent: "Instrument Serif", Georgia, serif;
+  --heading-weight: 500;
+  --heading-tracking: 0;
+  --heading-leading: 1.05;
+  --text-display: clamp(2.625rem, 2rem + 3.2vw, 4.5rem);
+  --text-h1: clamp(2.5rem, 2rem + 2.5vw, 4rem);
+  --text-h2: clamp(2rem, 1.75rem + 1.25vw, 2.5rem);
+  --text-h3: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --text-body-lg: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-body: clamp(0.9375rem, 0.9rem + 0.1vw, 1rem);
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --label-tracking: 0.05em;
   --label-case: uppercase;
 
-  --gutter: clamp(1rem, 0.2rem + 3.3vw, 3.25rem);
-  --max-w: 1280px;
+  --gutter: clamp(1rem, 0.5rem + 2vw, 2rem);
+  --max-w: 1160px;
   --container: min(100% - 2 * var(--gutter), var(--max-w));
-  --section-space: clamp(5rem, 3.9rem + 4.5vw, 8rem);
+  --section-space: clamp(2.5rem, 4vw, 5rem);
   --gap: clamp(1rem, 0.85rem + 0.6vw, 1.5rem);
   --grid-columns: 12;
 
-  --radius: 0.45rem;
-  --radius-card: 0.45rem;
-  --radius-button: 0.45rem;
-  --radius-image: 0.35rem;
+  --radius: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-button: 0.375rem;
+  --radius-image: 0.625rem;
 
   --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
   --ease-in-out: cubic-bezier(0.65, 0.05, 0, 1);
-  --dur-fast: 0.3s;
-  --dur-base: 0.75s;
-  --dur-slow: 1.2s;
-  --reveal-distance: 2rem;
-
+  --dur-fast: 0.25s;
+  --dur-base: 0.5s;
+  --dur-slow: 0.8s;
+  --reveal-distance: 1.5rem;
 }
 
 @theme inline {
@@ -111,6 +110,11 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
   * {
     border-color: var(--color-border);
     outline-color: color-mix(in srgb, var(--color-ring) 30%, transparent);

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Media from "@/components/kit/Media";
-import Reveal from "@/components/kit/Reveal";
 import JetexTitle from "@/components/kit/JetexTitle";
+import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -19,7 +19,6 @@ type AccessoryProduct = {
 };
 
 const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
-  // First 24 products
   {
     id: "bird-song",
     name: "Bird-Song",
@@ -213,8 +212,6 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     image: "https://static.wixstatic.com/media/25a99c_b6d9b88e1c764e72b96c4f4e3a7c1197~mv2.jpg",
     status: "in_stock",
   },
-
-  // Additional 27 real products
   {
     id: "noor-80",
     name: "Noor",
@@ -449,38 +446,30 @@ export default function ShopAccessoriesGrid() {
   });
 
   const isFilteringOrSearching = search.trim().length > 0 || filter !== "all";
-  const displayed = expanded || isFilteringOrSearching ? filtered : filtered.slice(0, 8);
+  const displayed = expanded || isFilteringOrSearching ? filtered : filtered.slice(0, 12);
 
   return (
-    <section aria-label="Shop Accessories" className="relative text-foreground py-[var(--section-space)] bg-background border-b border-border/30">
-      <div className="mx-auto w-[var(--container)] px-4">
-        <Reveal variant="up">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-[clamp(2.5rem,4vw,3.5rem)]">
-            <div className="flex flex-col items-start">
-              <p className="text-[length:var(--text-label)] font-mono font-medium uppercase tracking-[var(--label-tracking)] text-muted-foreground mb-3">
-                Artful Accessories
-              </p>
-              <JetexTitle heavy="SHOP ACCESSORIES" />
-              <p className="text-[length:var(--text-small)] font-mono text-muted-foreground mt-3">
-                Purchases are completed in Atoosa’s existing shop.
-              </p>
-            </div>
-            <a
-              href="https://www.atoosamaleki.com/shop-accessories"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary w-fit shrink-0"
-            >
-              <span className="btn-label">Browse original shop</span>
-              <svg aria-hidden="true" viewBox="0 0 12 12" className="size-3 ml-2 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path d="M3.5 3.5h5v5M8.5 3.5l-6 6" />
-              </svg>
-            </a>
-          </div>
-        </Reveal>
+    <section aria-label="Shop Accessories" className="relative bg-background text-foreground py-[var(--section-space)] border-t border-border/40">
+      <div className="mx-auto w-[var(--container)]">
+        {/* Header */}
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between mb-[clamp(2rem,4vw,3.5rem)]">
+          <JetexTitle heavy="The Collection" serif="Artful accessories by Atoosa Maleki" />
+
+          <a
+            href="https://www.atoosamaleki.com/shop-accessories"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-link text-primary w-fit text-[length:var(--text-label)] tracking-[var(--label-tracking)]"
+          >
+            <span>Browse original shop</span>
+            <svg aria-hidden="true" viewBox="0 0 12 12" className="size-3" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <path d="M3.5 3.5h5v5M8.5 3.5l-6 6" />
+            </svg>
+          </a>
+        </div>
 
         {/* Filter and Search Controls */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-border/40">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-[clamp(1.5rem,3vw,2.5rem)] pb-4 border-b border-border/40">
           <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
             {(["all", "in_stock", "sold_out"] as const).map((tab) => (
               <button
@@ -488,10 +477,10 @@ export default function ShopAccessoriesGrid() {
                 type="button"
                 onClick={() => setFilter(tab)}
                 className={cn(
-                  "px-4 py-1.5 text-[length:var(--text-label)] font-mono uppercase tracking-[var(--label-tracking)] rounded-full transition-all duration-[var(--dur-fast)]",
+                  "px-4 py-1.5 text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] rounded-full transition-colors font-medium",
                   filter === tab
                     ? "bg-foreground text-background font-semibold"
-                    : "bg-card text-muted-foreground hover:text-foreground hover:bg-card/80 border border-border/40"
+                    : "bg-card text-muted-foreground hover:text-foreground hover:bg-card/80"
                 )}
               >
                 {tab === "all" ? "All" : tab === "in_stock" ? "In Stock" : "Sold Out"}
@@ -499,19 +488,19 @@ export default function ShopAccessoriesGrid() {
             ))}
           </div>
 
-          <div className="relative min-w-[240px]">
+          <div className="relative min-w-[220px]">
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search accessories..."
-              className="w-full bg-card border border-border/40 rounded-full px-4 py-2 text-[length:var(--text-small)] font-mono text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground/60 transition-colors"
+              placeholder="Search collection..."
+              className="w-full bg-card border border-border/60 rounded-full px-4 py-1.5 text-[length:var(--text-small)] text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:border-primary transition-colors"
             />
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-muted-foreground hover:text-foreground"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground hover:text-foreground"
               >
                 ✕
               </button>
@@ -521,70 +510,79 @@ export default function ShopAccessoriesGrid() {
 
         {/* Product Grid */}
         {displayed.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[var(--gap)]">
-            {displayed.map((product) => (
-              <a
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-[var(--gap)]">
+            {displayed.map((product, index) => (
+              <ColorBlockReveal
                 key={product.id}
-                href={`https://www.atoosamaleki.com/product-page/${product.slug}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col overflow-hidden kit-card border border-border/40 p-4 transition-all duration-300 hover:border-foreground/30 hover:shadow-lg rounded-[var(--radius-card)]"
+                flow
+                direction="right"
+                colorClassName="bg-current"
+                delay={(index % 4) * 0.08}
+                className="h-full rounded-[var(--radius-card)]"
+                contentClassName="kit-card flex h-full flex-col overflow-hidden p-4 group transition-all duration-300"
               >
-                <div className="relative flex aspect-square w-full items-center justify-center bg-background/50 rounded-[var(--radius-image)] p-3 overflow-hidden mb-4">
-                  <Media
-                    src={product.image}
-                    alt={`${product.name} - Artful accessory by Atoosa Maleki`}
-                    className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]"
-                  />
-                  {product.status === "sold_out" && (
-                    <div className="absolute top-3 right-3 z-10">
-                      <span className="rounded-full bg-destructive/15 border border-destructive/30 px-2.5 py-0.5 text-[10px] font-mono font-medium tracking-widest uppercase text-destructive">
-                        Sold Out
-                      </span>
-                    </div>
-                  )}
-                </div>
+                <a
+                  href={`https://www.atoosamaleki.com/product-page/${product.slug}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex flex-col h-full"
+                >
+                  {/* Image Well */}
+                  <div className="relative aspect-square w-full bg-background/60 rounded-[var(--radius-image)] p-4 flex items-center justify-center overflow-hidden mb-3 border border-border/30 group-hover:border-border transition-colors">
+                    <Media
+                      src={product.image}
+                      alt={`${product.name} - Artful accessory by Atoosa Maleki`}
+                      className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                    {product.status === "sold_out" && (
+                      <div className="absolute top-2.5 right-2.5 z-10">
+                        <span className="rounded-full bg-foreground/90 text-background px-2.5 py-0.5 text-[10px] font-mono font-medium tracking-widest uppercase">
+                          Sold Out
+                        </span>
+                      </div>
+                    )}
+                  </div>
 
-                <div className="flex flex-col flex-grow justify-between gap-1">
-                  <div>
-                    <h3 className="font-serif text-[length:var(--text-h3)] font-normal text-foreground group-hover:text-accent transition-colors">
+                  {/* Info */}
+                  <div className="flex flex-col gap-1 mt-auto">
+                    <h3 className="font-serif text-base md:text-lg font-normal text-foreground group-hover:text-primary transition-colors leading-snug">
                       {product.name}
                     </h3>
                     {product.material && (
-                      <p className="mt-1 text-[length:var(--text-small)] font-sans italic text-muted-foreground/80">
+                      <p className="text-xs font-sans italic text-muted-foreground">
                         {product.material}
                       </p>
                     )}
+                    <p className="font-mono text-xs font-medium text-muted-foreground mt-0.5 flex items-center gap-2">
+                      {product.originalPrice ? (
+                        <>
+                          <span className="line-through text-muted-foreground/60">{product.originalPrice}</span>
+                          <span className="text-foreground font-semibold">{product.price}</span>
+                        </>
+                      ) : (
+                        product.price
+                      )}
+                    </p>
                   </div>
-                  <p className="font-mono text-[length:var(--text-small)] font-medium text-muted-foreground mt-3 flex items-center gap-2">
-                    {product.originalPrice ? (
-                      <>
-                        <span className="line-through text-muted-foreground/60">{product.originalPrice}</span>
-                        <span className="text-foreground font-semibold">{product.price}</span>
-                      </>
-                    ) : (
-                      product.price
-                    )}
-                  </p>
-                </div>
-              </a>
+                </a>
+              </ColorBlockReveal>
             ))}
           </div>
         ) : (
-          <div className="py-12 text-center text-muted-foreground font-mono text-xs">
+          <div className="py-12 text-center text-muted-foreground text-xs uppercase tracking-wider font-mono">
             No accessories found matching your criteria.
           </div>
         )}
 
-        {/* Show All expand button */}
-        {!expanded && !isFilteringOrSearching && filtered.length > 8 && (
-          <div className="mt-12 text-center pt-4">
+        {/* Show All Expand Button */}
+        {!expanded && !isFilteringOrSearching && filtered.length > 12 && (
+          <div className="mt-[clamp(2.5rem,5vw,4rem)] text-center">
             <button
               type="button"
               onClick={() => setExpanded(true)}
               className="btn-secondary"
             >
-              <span className="btn-label">Show all catalogue ({filtered.length} items)</span>
+              Show all catalogue ({filtered.length} items)
             </button>
           </div>
         )}
