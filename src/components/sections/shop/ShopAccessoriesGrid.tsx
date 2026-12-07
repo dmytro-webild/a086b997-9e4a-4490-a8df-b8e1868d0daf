@@ -244,7 +244,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Sun the Spring",
     price: "$35.00",
     slug: "sun-the-spring",
-    image: "https://img.b2bpic.net/free-photo/woman-making-accessories-with-wooden-beads_23-2148264396.jpg",
+    image: "https://static.wixstatic.com/media/25a99c_95ede1bc72af4a3db9195cc2c9b73af1~mv2.jpg",
     status: "in_stock",
   },
   {
@@ -252,7 +252,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Dance of Light",
     price: "$45.00",
     slug: "dance-of-light",
-    image: "https://img.b2bpic.net/free-photo/gua-sha-wooden-items-arrangement_23-2149357128.jpg",
+    image: "https://static.wixstatic.com/media/25a99c_228a1ddc93f843ef94249c83128c4126~mv2.jpg",
     status: "in_stock",
   },
   {
@@ -260,7 +260,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Nilgoon",
     price: "$45.00",
     slug: "nilgoon",
-    image: "https://img.b2bpic.net/free-photo/creative-arrangement-with-wedding-invitations_23-2148243959.jpg",
+    image: "https://static.wixstatic.com/media/25a99c_d7d70dc5d5394b55b364c9cf1bd095bf~mv2.jpg",
     status: "in_stock",
   },
   {
