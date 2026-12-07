@@ -1,4 +1,5 @@
 import HeroShrinkSignedCard from "@/components/sections/hero/HeroShrinkSignedCard";
+import ShopAccessoriesGrid from "@/components/sections/shop/ShopAccessoriesGrid";
 import GallerySidewaysColourRun from "@/components/sections/gallery/GallerySidewaysColourRun";
 import ContactFormPortrait from "@/components/sections/contact/ContactFormPortrait";
 import ContourLinesBackground from "@/components/backgrounds/ContourLinesBackground";
@@ -12,14 +13,22 @@ export default function HomePage() {
         <HeroShrinkSignedCard
           eyebrow="Find Order in Chaos"
           title="Atoosa Maleki"
-          serifTitle="Mixed media artist"
+          serifTitle="Paintings & artful accessories"
           primaryButton={{
-            text: "Explore gallery",
+            text: "Shop Accessories",
+            href: "#accessories",
+          }}
+          secondaryButton={{
+            text: "Explore Paintings",
             href: "#gallery",
           }}
           imageSrc="https://static.wixstatic.com/media/25a99c_cd39c941eb7d43ca9ece4d6e295e0f77~mv2.jpg/v1/fill/w_600,h_461,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Blue%20Garden-11.jpg?_wi=3"
           imageAlt="Blue Garden - original mixed media painting by Atoosa Maleki"
         />
+      </div>
+
+      <div id="accessories" data-webild-section="ShopAccessoriesGrid" data-webild-section-id="ShopAccessoriesGrid-1" data-section="accessories">
+        <ShopAccessoriesGrid />
       </div>
 
       <div id="gallery" data-webild-section="GallerySidewaysColourRun" data-webild-section-id="GallerySidewaysColourRun-1" data-section="gallery" data-scene data-gallery>
