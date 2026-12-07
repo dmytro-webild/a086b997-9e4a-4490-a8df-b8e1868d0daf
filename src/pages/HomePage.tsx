@@ -13,8 +13,20 @@ export default function HomePage() {
             text: "Shop Accessories",
             href: "#accessories",
           }}
-          imageSrc="https://static.wixstatic.com/media/25a99c_b1310de4cf6544768973316457a57ed2~mv2.jpg"
-          imageAlt="Bird-Song accessory by Atoosa Maleki"
+          images={[
+            {
+              src: "https://static.wixstatic.com/media/25a99c_b1310de4cf6544768973316457a57ed2~mv2.jpg",
+              alt: "Bird-Song accessory by Atoosa Maleki",
+            },
+            {
+              src: "https://static.wixstatic.com/media/25a99c_ec55d19c69b940e9bc95e40c607dd653~mv2.jpg",
+              alt: "Cypress accessory by Atoosa Maleki",
+            },
+            {
+              src: "https://static.wixstatic.com/media/25a99c_71507baffd5c4df6898a2e75c1340c2a~mv2.jpg",
+              alt: "Hope accessory by Atoosa Maleki",
+            },
+          ]}
         />
       </div>
 
