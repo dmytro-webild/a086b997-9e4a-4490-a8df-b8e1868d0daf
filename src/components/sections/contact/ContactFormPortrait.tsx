@@ -44,10 +44,10 @@ const ContactFormPortrait = ({
   successText = "Thank you! Your message has been sent.",
   sendingText = "Sending...",
   errorText = "Failed to send. Please try again.",
-  imageSrc = "https://static.wixstatic.com/media/25a99c_cd39c941eb7d43ca9ece4d6e295e0f77~mv2.jpg/v1/fill/w_600,h_461,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Blue%20Garden-11.jpg",
-  imageAlt = "Atoosa Maleki Artwork",
+  imageSrc = "https://static.wixstatic.com/media/25a99c_b1310de4cf6544768973316457a57ed2~mv2.jpg",
+  imageAlt = "Bird-Song accessory by Atoosa Maleki",
   name = "Atoosa Maleki",
-  role = "Mixed Media Artist",
+  role = "",
   ariaLabel = "Contact",
   className,
 }: ContactFormPortraitProps) => {

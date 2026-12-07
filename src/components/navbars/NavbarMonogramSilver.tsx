@@ -31,8 +31,7 @@ const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
 const DEFAULT_MONOGRAM = ["M34 18 L20 78", "M52 14 L38 82 L66 22 L58 86", "M8 52 C30 44 56 40 92 36"];
 
 const DEFAULT_ITEMS: NavItem[] = [
-  { name: "Works", href: "#gallery" },
-  { name: "Artist", href: "#about" },
+  { name: "Accessories", href: "#accessories" },
   { name: "Contact", href: "#contact" },
 ];
 

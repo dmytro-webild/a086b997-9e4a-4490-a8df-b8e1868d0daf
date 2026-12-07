@@ -30,13 +30,13 @@ const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
 const HeroShrinkSignedCard = ({
-  eyebrow = "Find Order in Chaos",
+  eyebrow,
   title = "Atoosa Maleki",
-  serifTitle = "Mixed media artist",
-  primaryButton = { text: "Explore gallery", href: "#gallery" },
+  serifTitle = "Artful accessories",
+  primaryButton = { text: "Shop Accessories", href: "#accessories" },
   secondaryButton,
-  imageSrc = "https://static.wixstatic.com/media/25a99c_cd39c941eb7d43ca9ece4d6e295e0f77~mv2.jpg/v1/fill/w_600,h_461,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Blue%20Garden-11.jpg",
-  imageAlt = "Blue Garden - original mixed media painting by Atoosa Maleki",
+  imageSrc = "https://static.wixstatic.com/media/25a99c_b1310de4cf6544768973316457a57ed2~mv2.jpg",
+  imageAlt = "Bird-Song accessory by Atoosa Maleki",
   signaturePaths = [],
   introDelay = 0,
   ariaLabel = "Introduction",
@@ -68,19 +68,19 @@ const HeroShrinkSignedCard = ({
   const draw = useTransform(progress, (v) => clamp01((v - 0.45) / 0.5));
 
   return (
-    <section ref={track} aria-label={ariaLabel} className={cn("relative text-foreground", reduce ? "h-svh" : "h-[170svh]", className)}>
+    <section ref={track} aria-label={ariaLabel} className={cn("relative text-foreground", reduce ? "h-svh" : "h-[120svh]", className)}>
       <div className="sticky top-0 h-svh overflow-hidden">
-        <motion.div style={{ scale, clipPath: clip }} className="absolute inset-0 z-10 origin-center overflow-hidden will-change-transform">
+        <motion.div style={{ scale, clipPath: clip }} className="absolute inset-0 z-10 origin-center overflow-hidden bg-black will-change-transform">
           <MotionMedia
             src={imageSrc}
             alt={imageAlt}
             decoding="async"
-            initial={reduce ? false : { scale: 1.06 }}
+            initial={reduce ? false : { scale: 1.02 }}
             animate={{ scale: 1 }}
             transition={{ duration: 1.6, ease: EXPO_OUT, delay: introDelay }}
-            className="absolute inset-0 size-full object-cover object-[50%_35%]"
+            className="absolute inset-0 size-full object-contain p-4 md:p-8"
           />
-          <motion.div aria-hidden="true" style={{ opacity: shade }} className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20" />
+          <motion.div aria-hidden="true" style={{ opacity: shade }} className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/20 pointer-events-none" />
           {signaturePaths.length > 0 && (
             <svg aria-hidden="true" viewBox="0 0 400 120" fill="none" className="absolute left-1/2 top-1/2 w-[84%] -translate-x-1/2 -translate-y-1/2 text-white">
               {signaturePaths.map((d, i) => (

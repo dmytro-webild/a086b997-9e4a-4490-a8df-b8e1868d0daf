@@ -14,14 +14,6 @@ export default function Layout() {
               href: "#accessories"
             },
             {
-              name: "Works",
-              href: "#gallery"
-            },
-            {
-              name: "Artist",
-              href: "#about"
-            },
-            {
               name: "Contact",
               href: "#contact"
             }
