@@ -130,7 +130,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Tree of Life-2",
     price: "$80.00",
     slug: "tree-of-life-2",
-    image: "https://static.wixstatic.com/media/25a99c_9db60a1a700b44d3a94f17f1873aea3a~mv2.jpg",
+    image: "https://img.b2bpic.net/free-photo/pretty-branches-with-pink-flowers_23-2147609785.jpg",
     status: "in_stock",
   },
   {
@@ -154,7 +154,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Eshgh",
     price: "$80.00",
     slug: "eshgh",
-    image: "https://static.wixstatic.com/media/25a99c_9c676820d2c346d696417c2835c1b36e~mv2.jpg",
+    image: "https://img.b2bpic.net/free-photo/rose-garden-sky_1182-982.jpg",
     status: "in_stock",
   },
   {
@@ -170,7 +170,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Tree of Life-Love",
     price: "$80.00",
     slug: "tree-of-life-love",
-    image: "https://static.wixstatic.com/media/25a99c_b2d0f56cca1140b9ad6f84d13e1c2e79~mv2.jpg",
+    image: "https://img.b2bpic.net/free-photo/vertical-shot-sea-waves-reflecting-sunlight-sunset_181624-3057.jpg",
     status: "in_stock",
   },
   {
@@ -186,7 +186,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Reflection",
     price: "$80.00",
     slug: "reflection",
-    image: "https://static.wixstatic.com/media/25a99c_0d84a8d73a5b4bf5b777a9482b0829cd~mv2.jpg",
+    image: "https://img.b2bpic.net/free-photo/sad-contemplative-person-near-lake_23-2150420650.jpg",
     status: "in_stock",
   },
   {
@@ -202,7 +202,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Solitude",
     price: "$80.00",
     slug: "solitude",
-    image: "https://static.wixstatic.com/media/25a99c_aa37b1e436944580b08e76ecd8cb1cfc~mv2.jpg",
+    image: "https://img.b2bpic.net/free-photo/artistic-blurry-colorful-wallpaper-background_58702-9711.jpg",
     status: "in_stock",
   },
   {
@@ -244,7 +244,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Sun the Spring",
     price: "$35.00",
     slug: "sun-the-spring",
-    image: "https://static.wixstatic.com/media/25a99c_95ede1bc72af4a3db9195cc2c9b73af1~mv2.jpg",
+    image: "https://img.b2bpic.net/free-photo/portrait-carefree-young-asian-woman-dancing-park-alone-enjoying-freedom-smiling-with-joy_1258-125284.jpg",
     status: "in_stock",
   },
   {
@@ -252,7 +252,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Dance of Light",
     price: "$45.00",
     slug: "dance-of-light",
-    image: "https://static.wixstatic.com/media/25a99c_228a1ddc93f843ef94249c83128c4126~mv2.jpg",
+    image: "https://img.b2bpic.net/free-photo/medium-shot-happy-woman-posing_23-2148973393.jpg",
     status: "in_stock",
   },
   {
@@ -260,7 +260,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Nilgoon",
     price: "$45.00",
     slug: "nilgoon",
-    image: "https://static.wixstatic.com/media/25a99c_d7d70dc5d5394b55b364c9cf1bd095bf~mv2.jpg",
+    image: "https://img.b2bpic.net/free-photo/mountain-with-trees-shrubs-clouds_1122-2188.jpg",
     status: "in_stock",
   },
   {
