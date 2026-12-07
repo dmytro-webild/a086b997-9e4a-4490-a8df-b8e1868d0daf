@@ -19,12 +19,12 @@ export default function Layout() {
             },
             {
               name: "Contact",
-              href: "#contact-form-portrait"
+              href: "#contact"
             }
           ]}
           primaryButton={{
             text: "Inquire",
-            href: "#contact-form-portrait"
+            href: "mailto:atoosarty@gmail.com"
           }}
           contact={[
             {
@@ -32,12 +32,12 @@ export default function Layout() {
               href: "mailto:atoosarty@gmail.com"
             },
             {
-              label: "81440680777",
-              href: "tel:81440680777"
-            },
-            {
               label: "Instagram @atoosarty",
               href: "https://www.instagram.com/atoosarty/"
+            },
+            {
+              label: "Pinterest @AtoosArty",
+              href: "https://www.pinterest.com/AtoosArty/"
             }
           ]}
         />
@@ -49,8 +49,8 @@ export default function Layout() {
         <FooterTabPanel
           titleHeavy="Pattern &"
           titleSerif="harmony."
-          imageSrc="https://img.b2bpic.net/free-photo/small-yellow-flowers-branches-table_23-2148043947.jpg?_wi=2"
-          imageAlt="Original mixed media painting by Atoosa Maleki"
+          imageSrc="https://static.wixstatic.com/media/25a99c_cd39c941eb7d43ca9ece4d6e295e0f77~mv2.jpg/v1/fill/w_600,h_461,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Blue%20Garden-11.jpg"
+          imageAlt="Blue Garden - mixed media painting by Atoosa Maleki"
           pagesTitle="Navigate"
           pages={[
             {
@@ -62,12 +62,8 @@ export default function Layout() {
               href: "#about"
             },
             {
-              label: "Inquire",
-              href: "#contact-form-portrait"
-            },
-            {
-              label: "Overview",
-              href: "#hero"
+              label: "Contact",
+              href: "#contact"
             }
           ]}
           socialsTitle="Connect"
@@ -83,21 +79,13 @@ export default function Layout() {
             {
               label: "Email",
               href: "mailto:atoosarty@gmail.com"
-            },
-            {
-              label: "Contact",
-              href: "#contact-form-portrait"
             }
           ]}
           buttonText="Email Inquiries"
           buttonHref="mailto:atoosarty@gmail.com"
           legal={[
             {
-              label: "© 2026 Atoosa Maleki",
-              href: "#"
-            },
-            {
-              label: "Privacy Policy",
+              label: "© Atoosa Maleki",
               href: "#"
             }
           ]}
