@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -28,8 +28,6 @@ type NavbarMonogramSilverProps = {
 const EXPO_IN_OUT = [0.87, 0, 0.13, 1] as const;
 const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
 
-const DEFAULT_MONOGRAM = ["M34 18 L20 78", "M52 14 L38 82 L66 22 L58 86", "M8 52 C30 44 56 40 92 36"];
-
 const DEFAULT_ITEMS: NavItem[] = [
   { name: "Accessories", href: "#accessories" },
   { name: "Contact", href: "#contact" },
@@ -37,146 +35,96 @@ const DEFAULT_ITEMS: NavItem[] = [
 
 const DEFAULT_CONTACT: ContactItem[] = [
   { label: "atoosarty@gmail.com", href: "mailto:atoosarty@gmail.com" },
-  { label: "Instagram @atoosarty", href: "https://www.instagram.com/atoosarty/" },
-  { label: "Pinterest @AtoosArty", href: "https://www.pinterest.com/AtoosArty/" },
+  { label: "Instagram", href: "https://www.instagram.com/atoosarty/" },
+  { label: "Pinterest", href: "https://www.pinterest.com/AtoosArty/" },
 ];
 
-const lightness = (color: string) => {
-  const n = color.match(/-?[\d.]+/g)?.map(Number) ?? [];
-  if (n.length < 3 || (n[3] ?? 1) < 0.5) return null;
-  if (/^ok(lab|lch)/.test(color)) return n[0];
-  const k = color.startsWith("color(") ? 1 : 255;
-  return (0.2126 * n[0] + 0.7152 * n[1] + 0.0722 * n[2]) / k;
-};
-
-const lightAt = (el: HTMLElement | null) => {
-  if (!el) return false;
-  const r = el.getBoundingClientRect();
-  for (const hit of document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2)) {
-    if (hit.closest("[data-nav-chrome]")) continue;
-    if (/^(IMG|VIDEO|CANVAS)$/.test(hit.tagName) && hit.clientWidth > window.innerWidth * 0.9) return false;
-    const l = lightness(getComputedStyle(hit).backgroundColor);
-    if (l !== null) return l > 0.6;
-  }
-  return false;
-};
-
-const useLightUnder = (logoRef: RefObject<HTMLElement | null>, menuRef: RefObject<HTMLElement | null>) => {
-  const [light, setLight] = useState({ logo: false, menu: false });
-  useEffect(() => {
-    let timer = 0;
-    const check = () => {
-      timer = 0;
-      const next = { logo: lightAt(logoRef.current), menu: lightAt(menuRef.current) };
-      setLight((prev) => (prev.logo === next.logo && prev.menu === next.menu ? prev : next));
-    };
-    const schedule = () => {
-      if (!timer) timer = window.setTimeout(check, 90);
-    };
-    check();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-    };
-  }, [logoRef, menuRef]);
-  return light;
-};
-
-const NavbarMonogramSilver = ({
+export default function NavbarMonogramSilver({
   brand = "Atoosa Maleki",
   logoSrc,
-  monogram = DEFAULT_MONOGRAM,
+  monogram = [],
   navItems = DEFAULT_ITEMS,
-  primaryButton = { text: "Inquire", href: "mailto:atoosarty@gmail.com" },
+  primaryButton = { text: "Shop Accessories", href: "#accessories" },
   contact = DEFAULT_CONTACT,
-  contactTitle = "Connect",
+  contactTitle = "Inquiries",
   menuText = "Menu",
   closeText = "Close",
-}: NavbarMonogramSilverProps) => {
+}: NavbarMonogramSilverProps) {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
-  const logoRef = useRef<HTMLAnchorElement>(null);
-  const menuRef = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
   useMenuDialog(open, panelRef, close);
-  const light = useLightUnder(logoRef, menuRef);
 
   return (
     <>
-      <a
-        ref={logoRef}
-        href="#"
-        aria-label={brand}
-        data-nav-chrome
-        className={cn(
-          "fixed left-[var(--gutter)] top-[1rem] z-[80] flex h-[3rem] items-center transition-colors duration-500 lg:left-[1rem]",
-          open ? "text-deep-foreground" : light.logo ? "text-secondary-foreground" : "text-foreground mix-blend-difference",
-        )}
-      >
-        {logoSrc ? (
-          <img src={logoSrc} alt={brand} decoding="async" className="h-[2.5rem] w-auto max-w-[8rem] object-contain" />
-        ) : monogram && monogram.length > 0 ? (
-          <div className="flex items-center gap-3">
-            <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" className="size-[2.5rem]">
-              {monogram.map((d, i) => (
-                <path key={i} d={d} stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
-              ))}
-            </svg>
-            <span className="font-serif text-[length:var(--text-h3)] font-normal tracking-tight text-current">{brand}</span>
-          </div>
-        ) : (
-          <span className="font-serif text-[length:var(--text-h3)] font-normal tracking-tight text-current">{brand}</span>
-        )}
-      </a>
-
-      <nav aria-label="Main" data-nav-chrome className="fixed right-[var(--gutter)] top-[1rem] z-[80] flex items-center gap-[0.5rem] lg:right-[1rem]">
-        {primaryButton && (
-          <div
-            inert={open}
-            className={cn(
-              "hidden transition-[opacity,translate] duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] motion-reduce:transition-none lg:block",
-              open ? "pointer-events-none translate-x-[1.5rem] opacity-0 duration-500 ease-[cubic-bezier(0.65,0.05,0,1)]" : "translate-x-0 opacity-100 delay-300",
-            )}
+      <header className="sticky top-0 z-50 w-full bg-background/90 backdrop-blur-md border-b border-border/80 transition-colors">
+        <div className="mx-auto flex w-[var(--container)] h-16 md:h-20 items-center justify-between">
+          {/* Brand Logo / Text */}
+          <a
+            href="#"
+            aria-label={brand}
+            className="font-serif text-xl md:text-2xl font-normal text-foreground tracking-tight hover:opacity-80 transition-opacity"
           >
-            <CharacterStaggerButton unstyled text={primaryButton.text} href={primaryButton.href} className="btn-primary min-h-[3rem]" />
-          </div>
-        )}
-        <button
-          ref={menuRef}
-          type="button"
-          aria-expanded={open}
-          aria-label={open ? closeText : menuText}
-          onClick={() => setOpen((value) => !value)}
-          className={cn(
-            "relative flex size-[3rem] items-center justify-center rounded-[var(--radius-button)] border backdrop-blur-[6px] transition-colors duration-500",
-            open
-              ? "border-deep-foreground/40 bg-transparent text-deep-foreground hover:border-deep-foreground"
-              : light.menu
-                ? "border-secondary-foreground/40 bg-secondary/20 text-secondary-foreground hover:border-secondary-foreground"
-                : "border-foreground/40 bg-background/20 text-foreground hover:border-foreground",
-          )}
-        >
-          <div
-            aria-hidden="true"
-            className={cn(
-              "absolute right-[0.8rem] top-1/2 h-px bg-current transition-[translate,rotate,width] duration-700 ease-[cubic-bezier(0.65,0.05,0,1)] motion-reduce:transition-none",
-              open ? "w-[1.2rem] -translate-y-1/2 rotate-45" : "w-[1.4rem] -translate-y-[0.2rem] rotate-0",
+            {logoSrc ? (
+              <img src={logoSrc} alt={brand} className="h-8 md:h-10 w-auto object-contain" />
+            ) : monogram.length > 0 ? (
+              <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" className="size-9 text-foreground">
+                {monogram.map((d, i) => (
+                  <path key={i} d={d} stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
+                ))}
+              </svg>
+            ) : (
+              <span>{brand}</span>
             )}
-          />
-          <div
-            aria-hidden="true"
-            className={cn(
-              "absolute right-[0.8rem] top-1/2 h-px bg-current transition-[translate,rotate,width] duration-700 ease-[cubic-bezier(0.65,0.05,0,1)] motion-reduce:transition-none",
-              open ? "w-[1.2rem] -translate-y-1/2 -rotate-45" : "w-[0.85rem] translate-y-[0.2rem] rotate-0",
-            )}
-          />
-        </button>
-      </nav>
+          </a>
 
+          {/* Desktop Links & CTA */}
+          <div className="hidden sm:flex items-center gap-8">
+            <nav aria-label="Main" className="flex items-center gap-8 text-[length:var(--text-label)] font-mono uppercase tracking-[var(--label-tracking)] text-foreground/80">
+              {navItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="hover:text-primary transition-colors py-1"
+                >
+                  {item.name}
+                </a>
+              ))}
+            </nav>
+
+            {primaryButton && (
+              <CharacterStaggerButton unstyled text={primaryButton.text} href={primaryButton.href} className="btn-primary" />
+            )}
+          </div>
+
+          {/* Mobile / Full Menu Toggle Button */}
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-label={open ? closeText : menuText}
+            onClick={() => setOpen((value) => !value)}
+            className="sm:hidden relative flex size-11 items-center justify-center rounded-[var(--radius-button)] border border-border/60 bg-card/40 text-foreground backdrop-blur-[6px] hover:border-foreground transition-colors"
+          >
+            <div
+              aria-hidden="true"
+              className={cn(
+                "absolute right-3.5 top-1/2 h-px bg-current transition-[translate,rotate,width] duration-500 ease-[cubic-bezier(0.65,0.05,0,1)]",
+                open ? "w-5 -translate-y-1/2 rotate-45" : "w-5 -translate-y-[0.25rem] rotate-0",
+              )}
+            />
+            <div
+              aria-hidden="true"
+              className={cn(
+                "absolute right-3.5 top-1/2 h-px bg-current transition-[translate,rotate,width] duration-500 ease-[cubic-bezier(0.65,0.05,0,1)]",
+                open ? "w-5 -translate-y-1/2 -rotate-45" : "w-3.5 translate-y-[0.25rem] rotate-0",
+              )}
+            />
+          </button>
+        </div>
+      </header>
+
+      {/* Menu Dialog Drawer */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -188,37 +136,35 @@ const NavbarMonogramSilver = ({
             initial={reduce ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0%)" }}
             animate={reduce ? { opacity: 1 } : { clipPath: "inset(0% 0% 0% 0%)" }}
             exit={reduce ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0%)" }}
-            transition={{ duration: reduce ? 0.2 : 0.55, ease: EXPO_IN_OUT }}
-            className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-deep px-[var(--gutter)] pb-[var(--gutter)] pt-[6rem] text-deep-foreground lg:pt-[7rem]"
+            transition={{ duration: reduce ? 0.2 : 0.5, ease: EXPO_IN_OUT }}
+            className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-background px-[var(--gutter)] pb-[var(--gutter)] pt-24 text-foreground border-b border-border/60"
           >
-            <div className="mx-auto flex w-[var(--container)] flex-1 flex-col gap-[3rem] lg:flex-row lg:items-end lg:justify-between">
+            <div className="mx-auto flex w-[var(--container)] flex-1 flex-col gap-12 lg:flex-row lg:items-end lg:justify-between">
               <ul className="flex flex-col">
                 {navItems.map((item, i) => (
                   <li key={`${i}-${item.href}`}>
-                    <a href={item.href} onClick={close} className="group flex items-baseline gap-[0.75rem] py-[0.15rem] lg:gap-[1.25rem]">
-                      <p aria-hidden="true" className="w-[1.75rem] shrink-0 font-serif text-[length:var(--text-body)] italic leading-none text-deep-foreground/45 lg:w-[2.5rem]">
+                    <a href={item.href} onClick={close} className="group flex items-baseline gap-4 py-2">
+                      <p aria-hidden="true" className="w-8 shrink-0 font-serif text-lg italic leading-none text-muted-foreground/60">
                         {String(i + 1).padStart(2, "0")}
                       </p>
-                      <div className="-mb-[0.12em] -ml-[0.12em] w-fit max-w-full pl-[0.12em] text-[length:clamp(2.75rem,9vw,6.5rem)]">
-                        <div className="relative -ml-[0.12em] overflow-hidden pb-[0.16em] pl-[0.12em] [overflow-wrap:anywhere]">
-                          <p
-                            className={cn(
-                              "text-[length:clamp(2.75rem,9vw,6.5rem)] uppercase leading-[0.92] transition-[opacity,translate] duration-500 ease-[cubic-bezier(0.65,0.05,0,1)] group-hover:-translate-y-full group-hover:opacity-0 group-focus-visible:-translate-y-full group-focus-visible:opacity-0",
-                              i % 2 ? "font-serif font-normal opacity-80" : "font-sans font-[800] [font-stretch:78%]",
-                            )}
-                          >
-                            {item.name}
-                          </p>
-                          <p
-                            aria-hidden="true"
-                            className={cn(
-                              "absolute inset-x-0 top-0 translate-y-[125%] pl-[0.12em] text-[length:clamp(2.75rem,9vw,6.5rem)] uppercase leading-[0.92] text-accent transition-[translate] duration-500 ease-[cubic-bezier(0.65,0.05,0,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0",
-                              i % 2 ? "font-sans font-[800] [font-stretch:78%]" : "font-serif font-normal",
-                            )}
-                          >
-                            {item.name}
-                          </p>
-                        </div>
+                      <div className="relative overflow-hidden pb-1">
+                        <p
+                          className={cn(
+                            "text-[length:clamp(2rem,6vw,4rem)] uppercase leading-[0.95] transition-[opacity,translate] duration-500 group-hover:-translate-y-full group-hover:opacity-0",
+                            i % 2 ? "font-serif font-normal opacity-85" : "font-sans font-[800] [font-stretch:78%]",
+                          )}
+                        >
+                          {item.name}
+                        </p>
+                        <p
+                          aria-hidden="true"
+                          className={cn(
+                            "absolute inset-x-0 top-0 translate-y-[125%] text-[length:clamp(2rem,6vw,4rem)] uppercase leading-[0.95] text-primary transition-[translate] duration-500 group-hover:translate-y-0",
+                            i % 2 ? "font-sans font-[800] [font-stretch:78%]" : "font-serif font-normal",
+                          )}
+                        >
+                          {item.name}
+                        </p>
                       </div>
                     </a>
                   </li>
@@ -228,31 +174,31 @@ const NavbarMonogramSilver = ({
               <motion.div
                 initial={reduce ? false : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease: EXPO_OUT, delay: 0.25 }}
-                className="flex flex-col items-start gap-[1.5rem] lg:items-end lg:text-right"
+                transition={{ duration: 0.5, ease: EXPO_OUT, delay: 0.2 }}
+                className="flex flex-col items-start gap-6 lg:items-end lg:text-right"
               >
                 {contact.length > 0 && (
-                  <div className="flex flex-col gap-[0.5rem] lg:items-end">
-                    <p className="text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[var(--label-tracking)] text-deep-foreground/50">{contactTitle}</p>
+                  <div className="flex flex-col gap-2 lg:items-end">
+                    <p className="text-[length:var(--text-label)] font-mono uppercase tracking-[var(--label-tracking)] text-muted-foreground">{contactTitle}</p>
                     {contact.map((item, i) => (
-                      <a key={i} href={item.href} onClick={close} className="text-[length:var(--text-body)] leading-[1.4] text-deep-foreground/85 transition-colors duration-300 hover:text-accent">
+                      <a key={i} href={item.href} onClick={close} className="text-sm font-sans text-foreground/90 transition-colors hover:text-primary">
                         {item.label}
                       </a>
                     ))}
                   </div>
                 )}
-                {primaryButton && <CharacterStaggerButton unstyled text={primaryButton.text} href={primaryButton.href} onClick={close} className="btn-primary min-h-[3.25rem]" />}
+                {primaryButton && (
+                  <CharacterStaggerButton unstyled text={primaryButton.text} href={primaryButton.href} onClick={close} className="btn-primary min-h-[3rem]" />
+                )}
               </motion.div>
             </div>
 
-            <div className="mx-auto mt-[2.5rem] flex w-[var(--container)] border-t border-deep-foreground/15 pt-[1rem]">
-              <p className="text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[var(--label-tracking)] text-deep-foreground/50">{brand}</p>
+            <div className="mx-auto mt-10 flex w-[var(--container)] border-t border-border/40 pt-4">
+              <p className="text-[length:var(--text-label)] font-mono uppercase tracking-[var(--label-tracking)] text-muted-foreground">{brand}</p>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
     </>
   );
-};
-
-export default NavbarMonogramSilver;
+}
