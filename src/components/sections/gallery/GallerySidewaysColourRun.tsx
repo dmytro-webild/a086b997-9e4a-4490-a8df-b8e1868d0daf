@@ -23,7 +23,7 @@ const REAL_ARTWORKS: Artwork[] = [
     medium: "mixed media on paper",
     dimensions: "22 x 30 inches",
     imageSrc:
-      "https://static.wixstatic.com/media/25a99c_cd39c941eb7d43ca9ece4d6e295e0f77~mv2.jpg/v1/fill/w_600,h_461,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Blue%20Garden-11.jpg",
+      "https://static.wixstatic.com/media/25a99c_cd39c941eb7d43ca9ece4d6e295e0f77~mv2.jpg/v1/fill/w_600,h_461,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Blue%20Garden-11.jpg?_wi=2",
     imageAlt: "Blue Garden - mixed media on paper by Atoosa Maleki",
   },
   {
