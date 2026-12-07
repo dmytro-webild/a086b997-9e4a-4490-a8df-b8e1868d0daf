@@ -31,6 +31,7 @@ const SIGNATURE =
   "M8 86 C 30 40 52 8 46 30 S 30 96 44 88 S 78 20 92 14 S 70 92 84 86 S 120 40 132 44 S 118 84 132 80 S 168 36 178 40 S 162 82 178 78 S 214 38 226 44 S 212 82 228 76 S 270 46 292 52";
 
 const DEFAULT_PAGES: Link[] = [
+  { label: "Accessories", href: "#accessories" },
   { label: "Works", href: "#gallery" },
   { label: "Artist", href: "#about" },
   { label: "Contact", href: "#contact" },

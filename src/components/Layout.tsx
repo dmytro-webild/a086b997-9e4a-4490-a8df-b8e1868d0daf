@@ -10,6 +10,10 @@ export default function Layout() {
           brand="Atoosa Maleki"
           navItems={[
             {
+              name: "Accessories",
+              href: "#accessories"
+            },
+            {
               name: "Works",
               href: "#gallery"
             },
