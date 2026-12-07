@@ -16,7 +16,7 @@ export default function HomePage() {
             text: "Shop Accessories",
             href: "#accessories",
           }}
-          imageSrc="https://static.wixstatic.com/media/25a99c_b1310de4cf6544768973316457a57ed2~mv2.jpg"
+          imageSrc="https://static.wixstatic.com/media/25a99c_b1310de4cf6544768973316457a57ed2~mv2.jpg?_wi=1"
           imageAlt="Bird-Song accessory by Atoosa Maleki"
         />
       </div>
@@ -29,7 +29,7 @@ export default function HomePage() {
         <ContactFormPortrait
           title="Get in touch"
           email="atoosarty@gmail.com"
-          imageSrc="https://static.wixstatic.com/media/25a99c_b1310de4cf6544768973316457a57ed2~mv2.jpg"
+          imageSrc="https://static.wixstatic.com/media/25a99c_b1310de4cf6544768973316457a57ed2~mv2.jpg?_wi=2"
           imageAlt="Bird-Song accessory by Atoosa Maleki"
           role=""
         />
