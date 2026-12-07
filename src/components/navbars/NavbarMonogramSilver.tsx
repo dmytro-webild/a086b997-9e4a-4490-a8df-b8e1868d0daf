@@ -31,9 +31,15 @@ const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
 const DEFAULT_MONOGRAM = ["M34 18 L20 78", "M52 14 L38 82 L66 22 L58 86", "M8 52 C30 44 56 40 92 36"];
 
 const DEFAULT_ITEMS: NavItem[] = [
-  { name: "About", href: "#about" },
-  { name: "Services", href: "#services" },
+  { name: "Works", href: "#gallery" },
+  { name: "Artist", href: "#about" },
   { name: "Contact", href: "#contact" },
+];
+
+const DEFAULT_CONTACT: ContactItem[] = [
+  { label: "atoosarty@gmail.com", href: "mailto:atoosarty@gmail.com" },
+  { label: "Instagram @atoosarty", href: "https://www.instagram.com/atoosarty/" },
+  { label: "Pinterest @AtoosArty", href: "https://www.pinterest.com/AtoosArty/" },
 ];
 
 const lightness = (color: string) => {
@@ -81,13 +87,13 @@ const useLightUnder = (logoRef: RefObject<HTMLElement | null>, menuRef: RefObjec
 };
 
 const NavbarMonogramSilver = ({
-  brand = "Studio",
+  brand = "Atoosa Maleki",
   logoSrc,
   monogram = DEFAULT_MONOGRAM,
   navItems = DEFAULT_ITEMS,
-  primaryButton = { text: "Business enquiries", href: "#contact" },
-  contact = [],
-  contactTitle = "Contact",
+  primaryButton = { text: "Inquire", href: "mailto:atoosarty@gmail.com" },
+  contact = DEFAULT_CONTACT,
+  contactTitle = "Connect",
   menuText = "Menu",
   closeText = "Close",
 }: NavbarMonogramSilverProps) => {
@@ -114,12 +120,17 @@ const NavbarMonogramSilver = ({
       >
         {logoSrc ? (
           <img src={logoSrc} alt={brand} decoding="async" className="h-[2.5rem] w-auto max-w-[8rem] object-contain" />
+        ) : monogram && monogram.length > 0 ? (
+          <div className="flex items-center gap-3">
+            <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" className="size-[2.5rem]">
+              {monogram.map((d, i) => (
+                <path key={i} d={d} stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
+              ))}
+            </svg>
+            <span className="font-serif text-[length:var(--text-h3)] font-normal tracking-tight text-current">{brand}</span>
+          </div>
         ) : (
-          <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" className="size-[2.75rem]">
-            {monogram.map((d, i) => (
-              <path key={i} d={d} stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
-            ))}
-          </svg>
+          <span className="font-serif text-[length:var(--text-h3)] font-normal tracking-tight text-current">{brand}</span>
         )}
       </a>
 

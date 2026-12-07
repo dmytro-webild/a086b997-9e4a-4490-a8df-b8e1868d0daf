@@ -1,59 +1,24 @@
 import HeroShrinkSignedCard from "@/components/sections/hero/HeroShrinkSignedCard";
-import AboutTwoVoiceStatement from "@/components/sections/about/AboutTwoVoiceStatement";
 import GallerySidewaysColourRun from "@/components/sections/gallery/GallerySidewaysColourRun";
 import ContactFormPortrait from "@/components/sections/contact/ContactFormPortrait";
 import ContourLinesBackground from "@/components/backgrounds/ContourLinesBackground";
-import LoaderMonogramDraw from "@/components/loaders/LoaderMonogramDraw";
 
 export default function HomePage() {
   return (
     <>
-      <ContourLinesBackground
-        className="text-foreground/8"
-      />
-
-      <LoaderMonogramDraw
-        label="Atoosa Maleki"
-        onComplete={() => {}}
-      />
+      <ContourLinesBackground className="text-foreground/8" />
 
       <div id="hero" data-webild-section="HeroShrinkSignedCard" data-webild-section-id="HeroShrinkSignedCard-1" data-section="hero" data-scene>
         <HeroShrinkSignedCard
-          introDelay={1.0}
-          eyebrow="Original Mixed Media Art"
-          title="Find Order in Chaos"
-          serifTitle="Pattern & harmony in aqueous paint"
+          eyebrow="Find Order in Chaos"
+          title="Atoosa Maleki"
+          serifTitle="Mixed media artist"
           primaryButton={{
             text: "Explore gallery",
-            href: "#gallery"
-          }}
-          secondaryButton={{
-            text: "Artist statement",
-            href: "#about"
+            href: "#gallery",
           }}
           imageSrc="https://static.wixstatic.com/media/25a99c_cd39c941eb7d43ca9ece4d6e295e0f77~mv2.jpg/v1/fill/w_600,h_461,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Blue%20Garden-11.jpg?_wi=3"
           imageAlt="Blue Garden - original mixed media painting by Atoosa Maleki"
-          marquee={[
-            "Pattern and harmony in chaotic systems",
-            "Translucent aqueous paint and overlapping layers"
-          ]}
-        />
-      </div>
-
-      <div id="about" data-webild-section="AboutTwoVoiceStatement" data-webild-section-id="AboutTwoVoiceStatement-1" data-section="about">
-        <AboutTwoVoiceStatement
-          monogram="AM"
-          label="Artist statement"
-          text="I like to create beyond color and shape. There is always pattern and harmony in any chaotic system. Through translucent aqueous paint and overlapping layers, I explore an imaginary, otherworldly atmosphere and a sense of timelessness."
-          serifWords={[
-            "color",
-            "shape",
-            "pattern",
-            "harmony",
-            "chaotic",
-            "aqueous",
-            "timelessness"
-          ]}
         />
       </div>
 
@@ -61,11 +26,23 @@ export default function HomePage() {
         <GallerySidewaysColourRun />
       </div>
 
+      <div id="about" data-webild-section="AboutArtistCompact" data-webild-section-id="AboutArtistCompact-1" data-section="about">
+        <section aria-label="Artist" className="py-16 sm:py-20 bg-card/30 border-y border-border/40 text-foreground">
+          <div className="mx-auto max-w-2xl px-4 text-center">
+            <p className="text-[length:var(--text-label)] font-mono font-medium uppercase tracking-[var(--label-tracking)] text-muted-foreground mb-4">
+              Artist Statement
+            </p>
+            <p className="font-serif text-[length:var(--text-h3)] font-normal italic leading-relaxed text-foreground/90">
+              I create beyond color and shape, finding pattern and harmony in the unexpected.
+            </p>
+          </div>
+        </section>
+      </div>
+
       <div id="contact" data-webild-section="ContactFormPortrait" data-webild-section-id="ContactFormPortrait-1" data-section="contact">
         <ContactFormPortrait
-          heavyTitle="Acquire &"
-          serifTitle="Inquire."
-          description="For inquiries regarding original artwork availability, commissions, or exhibitions, please contact Atoosa Maleki directly via email or connect on social media."
+          title="Get in touch"
+          email="atoosarty@gmail.com"
         />
       </div>
     </>
