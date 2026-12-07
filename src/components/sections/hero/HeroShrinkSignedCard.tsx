@@ -10,6 +10,7 @@ import { MotionMedia } from "@/components/kit/Media";
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type HeroButton = { text: string; href: string };
+type HeroImage = { src: string; alt: string };
 
 type HeroProps = {
   eyebrow?: string;
@@ -19,6 +20,7 @@ type HeroProps = {
   secondaryButton?: HeroButton;
   imageSrc?: string;
   imageAlt?: string;
+  images?: HeroImage[];
   marquee?: string[];
   signaturePaths?: string[];
   introDelay?: number;
@@ -30,6 +32,21 @@ const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
 
 const DEFAULT_SIGNATURE = [
   "M 40 70 Q 70 20 100 60 T 160 50 Q  T 320 40 Q ",
+];
+
+const DEFAULT_HERO_IMAGES: HeroImage[] = [
+  {
+    src: "https://static.wixstatic.com/media/25a99c_b1310de4cf6544768973316457a57ed2~mv2.jpg",
+    alt: "Bird-Song accessory by Atoosa Maleki",
+  },
+  {
+    src: "https://static.wixstatic.com/media/25a99c_ec55d19c69b940e9bc95e40c607dd653~mv2.jpg",
+    alt: "Cypress accessory by Atoosa Maleki",
+  },
+  {
+    src: "https://static.wixstatic.com/media/25a99c_71507baffd5c4df6898a2e75c1340c2a~mv2.jpg",
+    alt: "Hope accessory by Atoosa Maleki",
+  },
 ];
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -60,14 +77,21 @@ export default function HeroShrinkSignedCard({
   serifTitle = "Artful accessories",
   primaryButton = { text: "Shop Accessories", href: "#accessories" },
   secondaryButton,
-  imageSrc = "https://static.wixstatic.com/media/25a99c_b1310de4cf6544768973316457a57ed2~mv2.jpg",
-  imageAlt = "Bird-Song accessory by Atoosa Maleki",
+  imageSrc,
+  imageAlt,
+  images,
   marquee = ["Atoosa Maleki", "Artful Accessories"],
   signaturePaths = DEFAULT_SIGNATURE,
   introDelay = 0,
   ariaLabel = "Introduction",
   className,
 }: HeroProps) {
+  const heroImages = images && images.length > 0
+    ? images
+    : imageSrc
+      ? [{ src: imageSrc, alt: imageAlt ?? "Accessory by Atoosa Maleki" }]
+      : DEFAULT_HERO_IMAGES;
+
   const reduce = useReducedMotion() ?? false;
   const track = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
@@ -117,16 +141,25 @@ export default function HeroShrinkSignedCard({
         )}
 
         <motion.div style={{ scale, clipPath: clip }} className="absolute inset-0 z-10 origin-center overflow-hidden rounded-[var(--radius-card)] will-change-transform bg-card border border-border/40">
-          <MotionMedia
-            src={imageSrc}
-            alt={imageAlt}
-            decoding="async"
-            initial={reduce ? false : { scale: 1.06 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 1.6, ease: EXPO_OUT, delay: introDelay }}
-            className="absolute inset-0 size-full object-contain p-6 md:p-12"
-          />
-          <motion.div aria-hidden="true" style={{ opacity: shade }} className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/30 to-transparent" />
+          <div className="absolute inset-0 size-full p-3 sm:p-5 md:p-8 flex gap-2 sm:gap-4 md:gap-6">
+            {heroImages.map((img, idx) => (
+              <div
+                key={idx}
+                className="relative flex-1 h-full min-w-0 overflow-hidden rounded-[var(--radius-card)] bg-background/50 border border-border/30 flex items-center justify-center p-2 sm:p-4 md:p-6"
+              >
+                <MotionMedia
+                  src={img.src}
+                  alt={img.alt}
+                  decoding="async"
+                  initial={reduce ? false : { scale: 1.06 }}
+                  animate={{ scale: 1 }}
+                  transition={{ duration: 1.6, ease: EXPO_OUT, delay: introDelay + idx * 0.1 }}
+                  className="size-full object-contain pointer-events-none select-none"
+                />
+              </div>
+            ))}
+          </div>
+          <motion.div aria-hidden="true" style={{ opacity: shade }} className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/30 to-transparent pointer-events-none" />
           {signaturePaths.length > 0 && (
             <svg aria-hidden="true" viewBox="0 0 400 120" fill="none" className="absolute left-1/2 top-1/2 w-[84%] -translate-x-1/2 -translate-y-1/2 text-primary/40 pointer-events-none">
               {signaturePaths.map((d, i) => (
