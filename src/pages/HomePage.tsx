@@ -33,7 +33,7 @@ export default function HomePage() {
             text: "Artist statement",
             href: "#about"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/small-yellow-flowers-branches-table_23-2148043947.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/small-yellow-flowers-branches-table_23-2148043947.jpg?_wi=1"
           imageAlt="abstract mixed media painting"
           marquee={[
             "Pattern and harmony in chaotic systems",

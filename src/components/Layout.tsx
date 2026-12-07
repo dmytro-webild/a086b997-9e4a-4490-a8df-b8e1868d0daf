@@ -49,7 +49,7 @@ export default function Layout() {
         <FooterTabPanel
           titleHeavy="Pattern &"
           titleSerif="harmony."
-          imageSrc="https://img.b2bpic.net/free-photo/small-yellow-flowers-branches-table_23-2148043947.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/small-yellow-flowers-branches-table_23-2148043947.jpg?_wi=2"
           imageAlt="Original mixed media painting by Atoosa Maleki"
           pagesTitle="Navigate"
           pages={[
