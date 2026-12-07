@@ -11,6 +11,7 @@ type AccessoryProduct = {
   id: string;
   name: string;
   price: string;
+  originalPrice?: string;
   slug: string;
   image: string;
   status: "in_stock" | "sold_out";
@@ -18,12 +19,13 @@ type AccessoryProduct = {
 };
 
 const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
+  // First 24 products
   {
     id: "bird-song",
     name: "Bird-Song",
     price: "$80.00",
     slug: "bird-song",
-    image: "https://img.b2bpic.net/free-photo/balsam-pinus-balsamea-illustration-from-medical-botany-1836_53876-65081.jpg",
+    image: "https://img.b2bpic.net/free-photo/low-angle-shot-beautiful-white-breasted-nuthatch-bird-resting-branch-tree_181624-26076.jpg",
     status: "in_stock",
     material: "Brass & Silk - with Rumi poem",
   },
@@ -32,34 +34,31 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Cypress",
     price: "$80.00",
     slug: "cypress",
-    image: "https://img.b2bpic.net/free-photo/close-up-water-drops-green-plant-with-white-light_181624-9297.jpg",
+    image: "https://img.b2bpic.net/free-photo/small-bird-sitting-pine-tree_209690-279.jpg",
     status: "in_stock",
-    material: "Brass & Silk - with Rumi poem",
   },
   {
     id: "hope",
     name: "Hope",
     price: "$80.00",
     slug: "hope",
-    image: "https://img.b2bpic.net/free-photo/world-pride-day-still-life-assortment_23-2148960463.jpg",
+    image: "https://img.b2bpic.net/free-photo/close-up-beautiful-dreamcatcher_23-2149281520.jpg",
     status: "in_stock",
-    material: "Brass & Silk - with Rumi poem",
   },
   {
     id: "love-rays",
     name: "Love Rays",
     price: "$80.00",
     slug: "love-rays",
-    image: "https://img.b2bpic.net/free-photo/flat-lay-colorful-tie-dye-textile_23-2148778185.jpg",
+    image: "https://img.b2bpic.net/free-photo/view-heart-shape-window-shutters_23-2150824936.jpg",
     status: "in_stock",
-    material: "Brass & Silk - with Rumi poem",
   },
   {
     id: "sun-rays",
     name: "Sun Rays",
     price: "$80.00",
     slug: "sun-rays",
-    image: "https://img.b2bpic.net/free-photo/front-view-pomegranate-seeds-little-wooden-bowl-blue-with-free-place_140725-105773.jpg",
+    image: "https://img.b2bpic.net/free-vector/engraving-hand-drawn-sunbursts-collection_23-2149027198.jpg",
     status: "in_stock",
   },
   {
@@ -67,7 +66,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Anaar",
     price: "$80.00",
     slug: "anaar",
-    image: "https://img.b2bpic.net/free-photo/abstract-hand-paint-watercolor-texture_1409-2596.jpg",
+    image: "https://img.b2bpic.net/free-photo/colors-tools-artist-desk_23-2148575587.jpg",
     status: "in_stock",
   },
   {
@@ -75,7 +74,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Amour",
     price: "$80.00",
     slug: "amour",
-    image: "https://img.b2bpic.net/free-photo/collage-portrait-with-natural-elements_23-2151907653.jpg",
+    image: "https://img.b2bpic.net/free-photo/white-board-with-hearts-message-valentines_23-2148379950.jpg",
     status: "in_stock",
   },
   {
@@ -83,23 +82,23 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "The Rain",
     price: "$80.00",
     slug: "the-rain",
-    image: "https://img.b2bpic.net/free-photo/abstract-prism-rainbow-lights-high-view_23-2148846197.jpg",
+    image: "https://img.b2bpic.net/free-photo/display-shiny-luxurious-golden-chain_23-2149635270.jpg",
     status: "in_stock",
   },
   {
     id: "zan-woman",
     name: "Zan (Woman)",
-    price: "Out of stock",
+    price: "Sold out",
     slug: "zan-woman",
-    image: "https://img.b2bpic.net/free-photo/abstract-leaves-with-red-backlight_23-2148239753.jpg",
+    image: "https://img.b2bpic.net/free-photo/closeup-sensual-naked-mulatto-woman-with-fashion-makeup-accessories-posing-camera-with-crossed-hands-shoulders-blue_171337-2474.jpg",
     status: "sold_out",
   },
   {
-    id: "noor",
+    id: "noor-35",
     name: "Noor",
     price: "$35.00",
-    slug: "noor",
-    image: "https://img.b2bpic.net/free-photo/handmade-embroidery-folk-arts-crafts_469670-2.jpg",
+    slug: "noor-35",
+    image: "https://img.b2bpic.net/free-photo/view-paint-brushes-display-with-brush-strokes-paint_23-2150351770.jpg",
     status: "in_stock",
   },
   {
@@ -107,7 +106,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "The Leaves",
     price: "$95.00",
     slug: "the-leaves",
-    image: "https://img.b2bpic.net/free-photo/wet-daisies-close-up_23-2148151452.jpg",
+    image: "https://img.b2bpic.net/free-photo/top-view-beautiful-autumn-leaves-strings_23-2148769078.jpg",
     status: "in_stock",
   },
   {
@@ -115,7 +114,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Love Branches",
     price: "$95.00",
     slug: "love-branches",
-    image: "https://img.b2bpic.net/free-photo/chestnut-shouldered-grass-parakeet-euphema-pulchella-illustrated-by-elizabeth-gould_53876-65561.jpg",
+    image: "https://img.b2bpic.net/free-photo/beautiful-autumn-decoration-with-basket_23-2147676569.jpg",
     status: "in_stock",
   },
   {
@@ -123,7 +122,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Spring",
     price: "$95.00",
     slug: "spring",
-    image: "https://img.b2bpic.net/free-photo/brush-festival-background-tradition-nature-botany_1417-564.jpg",
+    image: "https://img.b2bpic.net/free-photo/yellow-flower-circular-frame-white-backdrop_23-2148191137.jpg",
     status: "in_stock",
   },
   {
@@ -131,7 +130,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Tree of Life-2",
     price: "$80.00",
     slug: "tree-of-life-2",
-    image: "https://img.b2bpic.net/free-photo/digital-art-organic-floral-shapes-pattern_23-2151072750.jpg",
+    image: "https://img.b2bpic.net/free-photo/abstract-gold-chain-jewellery-presentation_23-2149599109.jpg",
     status: "in_stock",
   },
   {
@@ -139,7 +138,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Branches",
     price: "$80.00",
     slug: "branches",
-    image: "https://img.b2bpic.net/free-photo/adorable-valentine-s-day-illustration_23-2151921653.jpg",
+    image: "https://img.b2bpic.net/free-photo/top-view-chinese-ink-concept_23-2148785947.jpg",
     status: "in_stock",
   },
   {
@@ -147,7 +146,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Blooming",
     price: "$80.00",
     slug: "blooming",
-    image: "https://img.b2bpic.net/free-photo/brush-stroke-mixed-paint_23-2148531338.jpg",
+    image: "https://img.b2bpic.net/free-photo/beautiful-exotic-flower_23-2147793385.jpg",
     status: "in_stock",
   },
   {
@@ -155,7 +154,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Eshgh",
     price: "$80.00",
     slug: "eshgh",
-    image: "https://img.b2bpic.net/free-photo/festival-background-blossom-traditional-botany-white_1417-559.jpg",
+    image: "https://img.b2bpic.net/free-photo/notebook-beauty-supplies_23-2147778945.jpg",
     status: "in_stock",
   },
   {
@@ -163,7 +162,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "The Sun",
     price: "$80.00",
     slug: "the-sun",
-    image: "https://img.b2bpic.net/free-photo/mixing-black-orange-paint_23-2147763467.jpg",
+    image: "https://img.b2bpic.net/free-photo/beach-umbrella-made-reed-with-metal-cap-top_1268-15777.jpg",
     status: "in_stock",
   },
   {
@@ -171,7 +170,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Tree of Life-Love",
     price: "$80.00",
     slug: "tree-of-life-love",
-    image: "https://img.b2bpic.net/free-photo/frozen-strawberries_23-2148176305.jpg",
+    image: "https://img.b2bpic.net/free-photo/hearts-green-plant_23-2147742559.jpg",
     status: "in_stock",
   },
   {
@@ -179,7 +178,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Free",
     price: "$80.00",
     slug: "free",
-    image: "https://img.b2bpic.net/free-photo/colorful-psychedelic-background_52683-86720.jpg",
+    image: "https://img.b2bpic.net/free-photo/high-angle-tools-painting_23-2148451499.jpg",
     status: "in_stock",
   },
   {
@@ -187,7 +186,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Reflection",
     price: "$80.00",
     slug: "reflection",
-    image: "https://img.b2bpic.net/free-photo/landscape-with-wood_1048-4029.jpg",
+    image: "https://img.b2bpic.net/free-photo/colored-transparent-sunglasses-still-life_23-2150165852.jpg",
     status: "in_stock",
   },
   {
@@ -195,7 +194,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Rhythm",
     price: "$80.00",
     slug: "rhythm",
-    image: "https://img.b2bpic.net/free-photo/wooden-palette-with-paint_23-2147895745.jpg",
+    image: "https://img.b2bpic.net/free-photo/view-paint-brushes-display-with-brush-strokes-paint_23-2150351777.jpg",
     status: "in_stock",
   },
   {
@@ -203,7 +202,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Solitude",
     price: "$80.00",
     slug: "solitude",
-    image: "https://img.b2bpic.net/free-photo/abstract-acrylic-effect-colourful-bubbles-waves_23-2148315509.jpg",
+    image: "https://img.b2bpic.net/free-photo/still-life-sant-jordi-day-books-roses_23-2151197567.jpg",
     status: "in_stock",
   },
   {
@@ -211,7 +210,226 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     name: "Harmony",
     price: "$80.00",
     slug: "harmony",
-    image: "https://img.b2bpic.net/free-photo/ferromagnetic-liquid-metal-with-copy-space-white-background_23-2148253524.jpg",
+    image: "https://img.b2bpic.net/free-photo/jar-with-painting-brushes_23-2148929882.jpg",
+    status: "in_stock",
+  },
+
+  // Additional 27 real products
+  {
+    id: "noor-80",
+    name: "Noor",
+    price: "$80.00",
+    slug: "noor",
+    image: "https://img.b2bpic.net/free-photo/portrait-woman-beach-covering-her-face-with-veil_23-2149460546.jpg",
+    status: "in_stock",
+  },
+  {
+    id: "raha",
+    name: "Raha",
+    price: "Sold out",
+    slug: "raha",
+    image: "https://img.b2bpic.net/free-photo/close-up-woman-with-hijab-flowers_23-2149226644.jpg",
+    status: "sold_out",
+  },
+  {
+    id: "zan-woman-h",
+    name: "Zan/Woman (H)",
+    price: "Sold out",
+    slug: "zan-woman-h",
+    image: "https://img.b2bpic.net/free-photo/pensive-african-young-woman-posing-with-purple-flower-relaxed-black-girl-glasses-with-allium_197531-10103.jpg",
+    status: "sold_out",
+  },
+  {
+    id: "sun-the-spring",
+    name: "Sun the Spring",
+    price: "$35.00",
+    slug: "sun-the-spring",
+    image: "https://img.b2bpic.net/free-photo/top-view-composition-paint-materials_23-2147989673.jpg",
+    status: "in_stock",
+  },
+  {
+    id: "dance-of-light",
+    name: "Dance of Light",
+    price: "$45.00",
+    slug: "dance-of-light",
+    image: "https://img.b2bpic.net/free-photo/jar-with-brushes-stool_23-2147801982.jpg",
+    status: "in_stock",
+  },
+  {
+    id: "nilgoon",
+    name: "Nilgoon",
+    price: "$45.00",
+    slug: "nilgoon",
+    image: "https://img.b2bpic.net/free-photo/still-life-drawing-tools_23-2149371260.jpg",
+    status: "in_stock",
+  },
+  {
+    id: "sunlight",
+    name: "SunLight",
+    price: "$35.00",
+    slug: "sunlight",
+    image: "https://static.wixstatic.com/media/25a99c_72a4c9e8e63b4c22b9161fa18b059a4a~mv2.jpg",
+    status: "in_stock",
+  },
+  {
+    id: "green-peak",
+    name: "Green Peak",
+    price: "$45.00",
+    slug: "pink",
+    image: "https://static.wixstatic.com/media/25a99c_1c40822f036348adb1d7afac427e0a38~mv2.jpg",
+    status: "in_stock",
+  },
+  {
+    id: "moonlight",
+    name: "Moonlight",
+    price: "$85.00",
+    slug: "moonlight",
+    image: "https://static.wixstatic.com/media/25a99c_b088b0694ee945f2ae3b81ebcc8b5ae9~mv2.jpg",
+    status: "in_stock",
+  },
+  {
+    id: "red-velvet",
+    name: "Red Velvet",
+    price: "$35.00",
+    slug: "lucid",
+    image: "https://static.wixstatic.com/media/25a99c_0ed9018c195d4aab95d91c9206158cbf~mv2.jpg",
+    status: "in_stock",
+  },
+  {
+    id: "transparent",
+    name: "Transparent",
+    price: "$75.00",
+    slug: "transparent",
+    image: "https://static.wixstatic.com/media/25a99c_3ed2f91bcc9f461ca745925b542c6eb0~mv2_d_1800_1200_s_2.jpg",
+    status: "in_stock",
+  },
+  {
+    id: "golden-breeze",
+    name: "Golden Breeze",
+    price: "$55.00",
+    slug: "golden-breeze",
+    image: "https://static.wixstatic.com/media/25a99c_ae9a1cbed707433faca5e354bd4ac3f2~mv2.jpg",
+    status: "in_stock",
+  },
+  {
+    id: "soft-rain",
+    name: "Soft Rain",
+    price: "$55.00",
+    slug: "soft-rain",
+    image: "https://static.wixstatic.com/media/25a99c_56415b3f17d24f76a9506f7c9b005545~mv2.jpg",
+    status: "in_stock",
+  },
+  {
+    id: "warm-leaves",
+    name: "Warm Leaves",
+    price: "$35.00",
+    slug: "warm-leaves",
+    image: "https://static.wixstatic.com/media/25a99c_a4a8c07a360f4020b421075e160630fc~mv2.jpg",
+    status: "in_stock",
+  },
+  {
+    id: "lucid",
+    name: "Lucid",
+    price: "$45.00",
+    slug: "lucid-1",
+    image: "https://static.wixstatic.com/media/25a99c_d465831b4853411e86c5a77a77b87ec7~mv2.jpg",
+    status: "in_stock",
+  },
+  {
+    id: "ocean",
+    name: "Ocean",
+    price: "$35.00",
+    slug: "ocean",
+    image: "https://static.wixstatic.com/media/25a99c_4cd5ba9e30b24349b1f1c678a0ba9a58~mv2.jpeg",
+    status: "in_stock",
+  },
+  {
+    id: "blue-drops",
+    name: "Blue Drops",
+    price: "$55.00",
+    slug: "blue-sparkle",
+    image: "https://static.wixstatic.com/media/25a99c_242315e6517749a7a9ef7e75e5a79656~mv2.jpg",
+    status: "in_stock",
+  },
+  {
+    id: "blue-sparkle",
+    name: "Blue Sparkle",
+    price: "$35.00",
+    slug: "blue-sparkle-1",
+    image: "https://static.wixstatic.com/media/25a99c_38ce62bd8c754cf2b4b3718f6b3c8d48~mv2.jpg",
+    status: "in_stock",
+  },
+  {
+    id: "iran-e-man",
+    name: "Iran-e-Man",
+    price: "Sold out",
+    slug: "iran-e-man",
+    image: "https://static.wixstatic.com/media/25a99c_f771591727c74d78896170bc9cb4926b~mv2.jpg",
+    status: "sold_out",
+  },
+  {
+    id: "bloom",
+    name: "Bloom",
+    price: "Sold out",
+    slug: "bloom",
+    image: "https://static.wixstatic.com/media/25a99c_587ac1af4b1b4f68a64aa8836fe856ce~mv2.jpg",
+    status: "sold_out",
+  },
+  {
+    id: "iran",
+    name: "IRAN",
+    price: "$80.00",
+    slug: "iran",
+    image: "https://static.wixstatic.com/media/25a99c_8666f1c768b4471ba0fd832a50fb00e3~mv2.jpg",
+    status: "in_stock",
+  },
+  {
+    id: "orange-ocean",
+    name: "Orange Ocean",
+    price: "$59.85",
+    originalPrice: "$95.00",
+    slug: "orange-ocean",
+    image: "https://static.wixstatic.com/media/25a99c_f0053fd6a184435cb961c11825c0ca25~mv2.jpg",
+    status: "in_stock",
+  },
+  {
+    id: "eternity",
+    name: "Eternity",
+    price: "$45.00",
+    slug: "eternity",
+    image: "https://static.wixstatic.com/media/25a99c_7774b19c6a4f4bcf93212aa8c84115b5~mv2.jpg",
+    status: "in_stock",
+  },
+  {
+    id: "aleph-sea",
+    name: "Aleph Sea",
+    price: "$45.00",
+    slug: "aleph-sea",
+    image: "https://static.wixstatic.com/media/25a99c_9c65683eb4a947d5bba936ed94f9dd51~mv2.jpg",
+    status: "in_stock",
+  },
+  {
+    id: "vibrant-dance",
+    name: "Vibrant Dance",
+    price: "$45.00",
+    slug: "aleph-waterfall",
+    image: "https://static.wixstatic.com/media/25a99c_2d4e4ce1e3be4f15a715cd99361280d4~mv2.jpg",
+    status: "in_stock",
+  },
+  {
+    id: "aleph-waterfall",
+    name: "Aleph Waterfall",
+    price: "$45.00",
+    slug: "aleph-waterfall-1",
+    image: "https://static.wixstatic.com/media/25a99c_1910be6d69d24265bea951eb224ab6b6~mv2.jpg",
+    status: "in_stock",
+  },
+  {
+    id: "dance-of-color",
+    name: "Dance of Color",
+    price: "$95.00",
+    slug: "dance-of-color",
+    image: "https://static.wixstatic.com/media/25a99c_06ce029de04b4e28ae3c13ccefde5b09~mv2.png",
     status: "in_stock",
   },
 ];
@@ -240,7 +458,7 @@ export default function ShopAccessoriesGrid() {
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-[clamp(2.5rem,4vw,3.5rem)]">
             <div className="flex flex-col items-start">
               <p className="text-[length:var(--text-label)] font-mono font-medium uppercase tracking-[var(--label-tracking)] text-muted-foreground mb-3">
-                Handcrafted Accessories
+                Artful Accessories
               </p>
               <JetexTitle heavy="SHOP ACCESSORIES" />
               <p className="text-[length:var(--text-small)] font-mono text-muted-foreground mt-3">
@@ -338,8 +556,15 @@ export default function ShopAccessoriesGrid() {
                       </p>
                     )}
                   </div>
-                  <p className="font-mono text-[length:var(--text-small)] font-medium text-muted-foreground mt-3">
-                    {product.price}
+                  <p className="font-mono text-[length:var(--text-small)] font-medium text-muted-foreground mt-3 flex items-center gap-2">
+                    {product.originalPrice ? (
+                      <>
+                        <span className="line-through text-muted-foreground/60">{product.originalPrice}</span>
+                        <span className="text-foreground font-semibold">{product.price}</span>
+                      </>
+                    ) : (
+                      product.price
+                    )}
                   </p>
                 </div>
               </a>
