@@ -153,8 +153,8 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     price: "$80.00",
     slug: "branches",
     image: "https://static.wixstatic.com/media/25a99c_e99f75f4e42c4fa2a4d7e5eb98ff6954~mv2.jpg",
-    status: "sold_out",
-    quantity: 0,
+    status: "in_stock",
+    quantity: 2,
   },
   {
     id: "blooming",
@@ -162,8 +162,8 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     price: "$80.00",
     slug: "blooming-1",
     image: "https://static.wixstatic.com/media/25a99c_b10d928421064f99928aba6b19095cfa~mv2.jpg",
-    status: "in_stock",
-    quantity: 1,
+    status: "sold_out",
+    quantity: 0,
   },
   {
     id: "eshgh",
@@ -189,8 +189,8 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     price: "$80.00",
     slug: "tree-of-life-love",
     image: "https://static.wixstatic.com/media/25a99c_5b4fb99235d14c7daed31133957c81fc~mv2.jpg",
-    status: "in_stock",
-    quantity: 2,
+    status: "sold_out",
+    quantity: 0,
   },
   {
     id: "free",
@@ -208,7 +208,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     slug: "love-leads-eshgh-sar-e-khat",
     image: "https://static.wixstatic.com/media/25a99c_3617b64d3ec749218c091187553ad550~mv2.jpg",
     status: "in_stock",
-    quantity: 2,
+    quantity: 1,
   },
   {
     id: "round-aftab",
@@ -234,8 +234,8 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     price: "$80.00",
     slug: "aftab",
     image: "https://static.wixstatic.com/media/25a99c_b6d9b88e1c764e72b96c4f4e3a7c1197~mv2.jpg",
-    status: "in_stock",
-    quantity: 2,
+    status: "sold_out",
+    quantity: 0,
   },
   {
     id: "noor-80",
@@ -270,8 +270,8 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     price: "$35.00",
     slug: "sun-the-spring",
     image: "https://static.wixstatic.com/media/25a99c_95ede1bc72af4a3db9195cc2c9b73af1~mv2.jpg",
-    status: "sold_out",
-    quantity: 0,
+    status: "in_stock",
+    quantity: 1,
   },
   {
     id: "dance-of-light",
@@ -280,7 +280,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     slug: "dance-of-light",
     image: "https://static.wixstatic.com/media/25a99c_228a1ddc93f843ef94249c83128c4126~mv2.jpg",
     status: "in_stock",
-    quantity: 2,
+    quantity: 5,
   },
   {
     id: "nilgoon",
@@ -289,7 +289,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     slug: "nilgoon",
     image: "https://static.wixstatic.com/media/25a99c_d7d70dc5d5394b55b364c9cf1bd095bf~mv2.jpg",
     status: "in_stock",
-    quantity: 2,
+    quantity: 1,
   },
   {
     id: "sunlight",
@@ -298,7 +298,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     slug: "sunlight",
     image: "https://static.wixstatic.com/media/25a99c_72a4c9e8e63b4c22b9161fa18b059a4a~mv2.jpg",
     status: "in_stock",
-    quantity: 2,
+    quantity: 1,
   },
   {
     id: "green-peak",
@@ -306,8 +306,8 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     price: "$45.00",
     slug: "pink",
     image: "https://static.wixstatic.com/media/25a99c_1c40822f036348adb1d7afac427e0a38~mv2.jpg",
-    status: "in_stock",
-    quantity: 2,
+    status: "sold_out",
+    quantity: 0,
   },
   {
     id: "moonlight",
@@ -316,7 +316,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     slug: "moonlight",
     image: "https://static.wixstatic.com/media/25a99c_b088b0694ee945f2ae3b81ebcc8b5ae9~mv2.jpg",
     status: "in_stock",
-    quantity: 2,
+    quantity: 1,
   },
   {
     id: "red-velvet",
@@ -324,8 +324,8 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     price: "$35.00",
     slug: "lucid",
     image: "https://static.wixstatic.com/media/25a99c_0ed9018c195d4aab95d91c9206158cbf~mv2.jpg",
-    status: "sold_out",
-    quantity: 0,
+    status: "in_stock",
+    quantity: 1,
   },
   {
     id: "transparent",
@@ -334,7 +334,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     slug: "transparent",
     image: "https://static.wixstatic.com/media/25a99c_3ed2f91bcc9f461ca745925b542c6eb0~mv2_d_1800_1200_s_2.jpg",
     status: "in_stock",
-    quantity: 2,
+    quantity: 3,
   },
   {
     id: "golden-breeze",
@@ -343,7 +343,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     slug: "golden-breeze",
     image: "https://static.wixstatic.com/media/25a99c_ae9a1cbed707433faca5e354bd4ac3f2~mv2.jpg",
     status: "in_stock",
-    quantity: 2,
+    quantity: 1,
   },
   {
     id: "soft-rain",
@@ -352,7 +352,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     slug: "soft-rain",
     image: "https://static.wixstatic.com/media/25a99c_56415b3f17d24f76a9506f7c9b005545~mv2.jpg",
     status: "in_stock",
-    quantity: 2,
+    quantity: 1,
   },
   {
     id: "warm-leaves",
@@ -361,7 +361,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     slug: "warm-leaves",
     image: "https://static.wixstatic.com/media/25a99c_a4a8c07a360f4020b421075e160630fc~mv2.jpg",
     status: "in_stock",
-    quantity: 2,
+    quantity: 1,
   },
   {
     id: "lucid",
@@ -370,7 +370,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     slug: "lucid-1",
     image: "https://static.wixstatic.com/media/25a99c_d465831b4853411e86c5a77a77b87ec7~mv2.jpg",
     status: "in_stock",
-    quantity: 2,
+    quantity: 3,
   },
   {
     id: "ocean",
@@ -379,7 +379,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     slug: "ocean",
     image: "https://static.wixstatic.com/media/25a99c_4cd5ba9e30b24349b1f1c678a0ba9a58~mv2.jpeg",
     status: "in_stock",
-    quantity: 2,
+    quantity: 1,
   },
   {
     id: "blue-drops",
@@ -388,7 +388,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     slug: "blue-sparkle",
     image: "https://static.wixstatic.com/media/25a99c_242315e6517749a7a9ef7e75e5a79656~mv2.jpg",
     status: "in_stock",
-    quantity: 2,
+    quantity: 1,
   },
   {
     id: "blue-sparkle",
@@ -396,8 +396,8 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     price: "$35.00",
     slug: "blue-sparkle-1",
     image: "https://static.wixstatic.com/media/25a99c_38ce62bd8c754cf2b4b3718f6b3c8d48~mv2.jpg",
-    status: "sold_out",
-    quantity: 0,
+    status: "in_stock",
+    quantity: 1,
   },
   {
     id: "iran-e-man",
@@ -423,8 +423,8 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     price: "$80.00",
     slug: "iran",
     image: "https://static.wixstatic.com/media/25a99c_8666f1c768b4471ba0fd832a50fb00e3~mv2.jpg",
-    status: "in_stock",
-    quantity: 2,
+    status: "sold_out",
+    quantity: 0,
   },
   {
     id: "orange-ocean",
@@ -434,7 +434,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     slug: "orange-ocean",
     image: "https://static.wixstatic.com/media/25a99c_f0053fd6a184435cb961c11825c0ca25~mv2.jpg",
     status: "in_stock",
-    quantity: 2,
+    quantity: 4,
   },
   {
     id: "eternity",
@@ -443,7 +443,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     slug: "eternity",
     image: "https://static.wixstatic.com/media/25a99c_7774b19c6a4f4bcf93212aa8c84115b5~mv2.jpg",
     status: "in_stock",
-    quantity: 2,
+    quantity: 4,
   },
   {
     id: "aleph-sea",
@@ -452,7 +452,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     slug: "aleph-sea",
     image: "https://static.wixstatic.com/media/25a99c_9c65683eb4a947d5bba936ed94f9dd51~mv2.jpg",
     status: "in_stock",
-    quantity: 2,
+    quantity: 4,
   },
   {
     id: "vibrant-dance",
@@ -461,7 +461,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     slug: "aleph-waterfall",
     image: "https://static.wixstatic.com/media/25a99c_2d4e4ce1e3be4f15a715cd99361280d4~mv2.jpg",
     status: "in_stock",
-    quantity: 2,
+    quantity: 1,
   },
   {
     id: "aleph-waterfall",
@@ -469,8 +469,8 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     price: "$45.00",
     slug: "aleph-waterfall-1",
     image: "https://static.wixstatic.com/media/25a99c_1910be6d69d24265bea951eb224ab6b6~mv2.jpg",
-    status: "sold_out",
-    quantity: 0,
+    status: "in_stock",
+    quantity: 1,
   },
   {
     id: "dance-of-color",
@@ -479,7 +479,7 @@ const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     slug: "dance-of-color",
     image: "https://static.wixstatic.com/media/25a99c_06ce029de04b4e28ae3c13ccefde5b09~mv2.png",
     status: "in_stock",
-    quantity: 2,
+    quantity: 4,
   },
 ];
 
