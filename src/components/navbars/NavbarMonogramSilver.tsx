@@ -29,8 +29,8 @@ const EXPO_IN_OUT = [0.87, 0, 0.13, 1] as const;
 const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
 
 const DEFAULT_ITEMS: NavItem[] = [
-  { name: "Accessories", href: "#accessories" },
-  { name: "Contact", href: "#contact" },
+  { name: "Accessories", href: "/#accessories" },
+  { name: "Contact", href: "/#contact" },
 ];
 
 const DEFAULT_CONTACT: ContactItem[] = [
@@ -44,7 +44,7 @@ export default function NavbarMonogramSilver({
   logoSrc,
   monogram = [],
   navItems = DEFAULT_ITEMS,
-  primaryButton = { text: "Shop Accessories", href: "#accessories" },
+  primaryButton = { text: "Shop Accessories", href: "/#accessories" },
   contact = DEFAULT_CONTACT,
   contactTitle = "Inquiries",
   menuText = "Menu",
