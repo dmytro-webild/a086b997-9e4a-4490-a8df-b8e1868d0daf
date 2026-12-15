@@ -573,12 +573,54 @@ export const SECONDARY_IMAGES_MAP: Record<number, string> = {
   50: "https://static.wixstatic.com/media/25a99c_24567273d5334515a2852000e6e43a5a~mv2.jpg",
 };
 
+export const ADDITIONAL_IMAGES_MAP: Record<number, string[]> = {
+  4: ["https://static.wixstatic.com/media/25a99c_1f21fc67cc49408fbbb5a6a5f1c49cba~mv2.jpg"],
+  5: ["https://static.wixstatic.com/media/25a99c_82ec8704d77448e58807ec07f3ef95bf~mv2.jpg"],
+  9: ["https://static.wixstatic.com/media/25a99c_853bc71076a64b68939ea8425b4a0278~mv2.jpg"],
+  10: ["https://static.wixstatic.com/media/25a99c_457582cc84fa40bab124141363c29379~mv2.jpg"],
+  12: ["https://static.wixstatic.com/media/25a99c_879275d2db394084bd7f976f17656b3d~mv2.jpg"],
+  32: [
+    "https://static.wixstatic.com/media/25a99c_6ac129e2ec444b1db1006d44dde154f2~mv2_d_3024_4032_s_4_2.jpg",
+    "https://static.wixstatic.com/media/25a99c_f8e25a495c2d4fe2af694a085b2b6bac~mv2_d_3024_4032_s_4_2.jpg",
+  ],
+  34: [
+    "https://static.wixstatic.com/media/25a99c_b450c06c69d743a8b6ee7594b9d41be3~mv2.jpg",
+    "https://static.wixstatic.com/media/25a99c_0367bc71409e457eb27eb786449e41d3~mv2_d_3024_4032_s_4_2.jpg",
+  ],
+  35: [
+    "https://static.wixstatic.com/media/25a99c_5b19229fd54e4e1d9f515b4065b0a5ea~mv2.jpg",
+    "https://static.wixstatic.com/media/25a99c_8a420441e16b4e9bb1839eeebca62ebf~mv2.jpg",
+  ],
+  36: ["https://static.wixstatic.com/media/25a99c_40fc9e378cbd4c7aa48c4ee02914507f~mv2.jpg"],
+  38: ["https://static.wixstatic.com/media/25a99c_aeb2f03dd46b44edb1401074cf99ccba~mv2.jpg"],
+  39: [
+    "https://static.wixstatic.com/media/25a99c_b812af7870fc4a758711199b438ed63b~mv2.jpeg",
+    "https://static.wixstatic.com/media/25a99c_ffedcbde65b84c7fb62ab1389491cdb4~mv2.jpg",
+  ],
+  41: ["https://static.wixstatic.com/media/25a99c_8f0d88dbf1e54a6bac6c62e628621669~mv2.jpg"],
+  48: ["https://static.wixstatic.com/media/25a99c_b4fc60f96c894532896e6d4d1f730c91~mv2.jpg"],
+  49: ["https://static.wixstatic.com/media/25a99c_c44c1c5b5eb24a3ea813d66a491edddd~mv2.jpg"],
+  50: ["https://static.wixstatic.com/media/25a99c_488838b510d449879eb43215385350b3~mv2.jpg"],
+};
+
 export function getProductImages(index: number, primaryImage: string): string[] {
+  const list: string[] = [primaryImage];
+
   const secondary = SECONDARY_IMAGES_MAP[index];
-  if (secondary) {
-    return [primaryImage, secondary];
+  if (secondary && !list.includes(secondary)) {
+    list.push(secondary);
   }
-  return [primaryImage];
+
+  const additional = ADDITIONAL_IMAGES_MAP[index];
+  if (additional) {
+    for (const img of additional) {
+      if (!list.includes(img)) {
+        list.push(img);
+      }
+    }
+  }
+
+  return list;
 }
 
 export function getProductByKey(key: string): { product: AccessoryProduct; index: number; images: string[] } | null {
