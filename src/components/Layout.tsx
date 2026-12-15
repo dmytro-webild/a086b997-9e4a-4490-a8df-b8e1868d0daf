@@ -10,13 +10,17 @@ export default function Layout() {
         navItems={[
           {
             name: "Accessories",
-            href: "#accessories"
+            href: "/#accessories"
           },
           {
             name: "Contact",
-            href: "#contact"
+            href: "/#contact"
           }
         ]}
+        primaryButton={{
+          text: "Shop Accessories",
+          href: "/#accessories"
+        }}
       />
       <main className="flex-grow">
         <Outlet />
