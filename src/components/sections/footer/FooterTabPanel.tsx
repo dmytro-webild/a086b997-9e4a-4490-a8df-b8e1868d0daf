@@ -25,8 +25,8 @@ type FooterProps = {
 };
 
 const DEFAULT_PAGES: Link[] = [
-  { label: "Accessories", href: "#accessories" },
-  { label: "Contact", href: "#contact" },
+  { label: "Accessories", href: "/#accessories" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 const DEFAULT_SOCIALS: Link[] = [
@@ -47,7 +47,7 @@ export default function FooterTabPanel({
   socialsTitle = "Connect",
   socials = DEFAULT_SOCIALS,
   buttonText,
-  buttonHref = "#contact",
+  buttonHref = "/#contact",
   copyright = `© ${new Date().getFullYear()} Atoosa Maleki. All rights reserved.`,
   signaturePath = SIGNATURE,
   ariaLabel = "Footer",

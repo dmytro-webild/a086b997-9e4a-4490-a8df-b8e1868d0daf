@@ -10,14 +10,17 @@ export default function ProductDetailPage() {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
+  const images = productData?.images ?? [];
+  const product = productData?.product;
+
   useEffect(() => {
     window.scrollTo(0, 0);
     setSelectedImageIndex(0);
     setIsLightboxOpen(false);
-  }, [key]);
-
-  const images = productData?.images ?? [];
-  const product = productData?.product;
+    if (product?.name) {
+      document.title = `${product.name} | Atoosa Maleki`;
+    }
+  }, [key, product?.name]);
 
   const handleNextImage = useCallback(() => {
     if (images.length > 1) {
@@ -203,55 +206,45 @@ export default function ProductDetailPage() {
             </div>
 
             {/* Description & Materials */}
-            <div className="flex flex-col gap-3 py-4 border-y border-border/40 text-[length:var(--text-body)] text-muted-foreground">
-              {product.material && (
-                <div className="flex flex-col gap-1">
-                  <span className="font-mono text-xs uppercase tracking-wider text-foreground font-semibold">
-                    Material & Details
-                  </span>
-                  <p className="font-sans italic text-foreground/90">
-                    {product.material}
-                  </p>
-                </div>
-              )}
-
-              <p className="leading-relaxed">
-                An artful creation by Atoosa Maleki. Designed with poetic inspiration, elegance, and careful craftsmanship to add timeless style to your wardrobe.
-              </p>
-            </div>
+            {product.material && (
+              <div className="flex flex-col gap-1 py-4 border-y border-border/40 text-[length:var(--text-body)] text-muted-foreground">
+                <span className="font-mono text-xs uppercase tracking-wider text-foreground font-semibold">
+                  Material & Details
+                </span>
+                <p className="font-sans italic text-foreground/90">
+                  {product.material}
+                </p>
+              </div>
+            )}
 
             {/* Purchase / Availability Action */}
             <div className="flex flex-col gap-3 pt-2">
               {!isSoldOut && product.stripeUrl ? (
-                <a
-                  href={product.stripeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary w-full py-4 text-center justify-center text-base font-mono uppercase tracking-wider flex items-center gap-2 shadow-md hover:shadow-lg transition-all"
-                >
-                  <span>Buy now</span>
-                  <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M4 4h8v8M12 4L4 12" />
-                  </svg>
-                </a>
+                <>
+                  <a
+                    href={product.stripeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary w-full py-4 text-center justify-center text-base font-mono uppercase tracking-wider flex items-center gap-2 shadow-md hover:shadow-lg transition-all"
+                  >
+                    <span>Buy now</span>
+                    <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M4 4h8v8M12 4L4 12" />
+                    </svg>
+                  </a>
+
+                  <div className="flex items-center justify-center gap-2 text-xs font-mono text-muted-foreground pt-1">
+                    <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 text-emerald-600" fill="none" stroke="currentColor" strokeWidth="1.5">
+                      <path d="M2.5 8.5l3.5 3.5 7.5-7.5" />
+                    </svg>
+                    <span>Free US shipping • Secure checkout</span>
+                  </div>
+                </>
               ) : (
                 <div className="w-full py-4 px-6 rounded-full bg-muted/40 border border-border/60 text-center font-mono text-sm uppercase tracking-wider text-muted-foreground/80 cursor-not-allowed select-none">
                   Sold out
                 </div>
               )}
-
-              <div className="flex items-center justify-center gap-2 text-xs font-mono text-muted-foreground pt-1">
-                <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 text-emerald-600" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M2.5 8.5l3.5 3.5 7.5-7.5" />
-                </svg>
-                <span>Free US shipping & verified Stripe checkout</span>
-              </div>
-            </div>
-
-            {/* Collection Note */}
-            <div className="mt-4 p-4 rounded-[var(--radius-card)] bg-card/40 border border-border/40 text-xs font-mono text-muted-foreground/80 space-y-1">
-              <div className="font-semibold text-foreground uppercase tracking-wider">Authentication</div>
-              <div>Authentic original accessory handcrafted by artist Atoosa Maleki.</div>
             </div>
           </div>
         </div>
