@@ -597,7 +597,10 @@ export const ADDITIONAL_IMAGES_MAP: Record<number, string[]> = {
     "https://static.wixstatic.com/media/25a99c_b812af7870fc4a758711199b438ed63b~mv2.jpeg",
     "https://static.wixstatic.com/media/25a99c_ffedcbde65b84c7fb62ab1389491cdb4~mv2.jpg",
   ],
-  41: ["https://static.wixstatic.com/media/25a99c_8f0d88dbf1e54a6bac6c62e628621669~mv2.jpg"],
+  40: [
+    "https://static.wixstatic.com/media/25a99c_6088da69834546f782a344b0ebeed652~mv2.jpg",
+    "https://static.wixstatic.com/media/25a99c_8f0d88dbf1e54a6bac6c62e628621669~mv2.jpg",
+  ],
   48: ["https://static.wixstatic.com/media/25a99c_b4fc60f96c894532896e6d4d1f730c91~mv2.jpg"],
   49: ["https://static.wixstatic.com/media/25a99c_c44c1c5b5eb24a3ea813d66a491edddd~mv2.jpg"],
   50: ["https://static.wixstatic.com/media/25a99c_488838b510d449879eb43215385350b3~mv2.jpg"],
