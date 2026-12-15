@@ -62,7 +62,7 @@ export default function NavbarMonogramSilver({
         <div className="mx-auto flex w-[var(--container)] h-16 md:h-20 items-center justify-between">
           {/* Brand Logo / Text */}
           <a
-            href="#"
+            href="/"
             aria-label={brand}
             className="font-serif text-xl md:text-2xl font-normal text-foreground tracking-tight hover:opacity-80 transition-opacity"
           >
