@@ -143,7 +143,7 @@ export default function ShopAccessoriesGrid() {
                             <span className="text-foreground font-semibold">{product.price}</span>
                           )}
                         </p>
-                        {!isSoldOut && product.stripeUrl ? (
+                        {!isSoldOut ? (
                           <span className="btn-primary text-[11px] py-1 px-3 rounded-full inline-flex items-center gap-1 group-hover:bg-primary/90 transition-colors">
                             <span>View</span>
                             <svg aria-hidden="true" viewBox="0 0 12 12" className="size-2.5" fill="none" stroke="currentColor" strokeWidth="1.5">
