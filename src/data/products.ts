@@ -9,6 +9,7 @@ export type AccessoryProduct = {
   quantity: number;
   material?: string;
   stripeUrl?: string;
+  gallery?: string[];
 };
 
 export const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
@@ -523,6 +524,156 @@ export const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     material: "Silk Neck Scarf",
     stripeUrl: "https://buy.stripe.com/00w9AV3Wf07w9BV6gr8bS0o",
   },
+  {
+    id: "tree-of-life-circle",
+    name: "Tree of Life- Circle",
+    price: "$80.00",
+    slug: "tree-of-life-circle",
+    image: "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395348410-5iz35568.jpg",
+    status: "in_stock",
+    quantity: 3,
+    material: "Brass diameter 2.5 inches, silk fabric",
+    gallery: [
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395348410-5iz35568.jpg",
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395348411-f87hoxlu.jpg",
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395348412-v72dc28w.jpg",
+    ],
+  },
+  {
+    id: "shid",
+    name: "Shid",
+    price: "$80.00",
+    slug: "shid",
+    image: "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395348412-5wrjiy36.jpg",
+    status: "in_stock",
+    quantity: 3,
+    material: "Brass 2.5 x 3.5 inches, silk fabric, Rumi poem",
+    gallery: [
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395348412-5wrjiy36.jpg",
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395348413-1q5p1z9q.jpg",
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395385228-fugn8wr9.jpg",
+    ],
+  },
+  {
+    id: "branches-2",
+    name: "Branches",
+    price: "$80.00",
+    slug: "branches-2",
+    image: "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395385230-v774k5h1.jpg",
+    status: "in_stock",
+    quantity: 7,
+    material: "Brass 2 x 2.75 inches, silk fabric",
+    gallery: [
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395385230-v774k5h1.jpg",
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395385230-414h9rsv.jpg",
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395385231-40d5720b.jpg",
+    ],
+  },
+  {
+    id: "pomegranate",
+    name: "Pomegranate",
+    price: "$80.00",
+    slug: "pomegranate",
+    image: "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395385232-km5e4wbj.jpg",
+    status: "in_stock",
+    quantity: 2,
+    material: "Brass 2 x 2 inches, silk fabric, Rumi poems",
+    gallery: [
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395385232-km5e4wbj.jpg",
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395411609-3zf5ldp7.jpg",
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395411610-r4s8a8pr.jpg",
+    ],
+  },
+  {
+    id: "hope-2",
+    name: "Hope-Green",
+    price: "$80.00",
+    slug: "hope-2",
+    image: "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395411611-akefk79b.jpg",
+    status: "in_stock",
+    quantity: 2,
+    material: "Brass 3 x 2.75 inches, silk fabric, Rumi poems",
+    gallery: [
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395411611-akefk79b.jpg",
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395411612-15f3g37d.jpg",
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395411612-6v2u93h8.jpg",
+    ],
+  },
+  {
+    id: "blossoms",
+    name: "Blossoms",
+    price: "$80.00",
+    slug: "blossoms",
+    image: "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395457096-kaogcwgc.jpg",
+    status: "in_stock",
+    quantity: 1,
+    material: "Brass 1.75 x 2.75 inches, silk fabric",
+    gallery: [
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395457096-kaogcwgc.jpg",
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395457098-zs4y8efi.jpg",
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395457098-tz18suu0.jpg",
+    ],
+  },
+  {
+    id: "light",
+    name: "Light",
+    price: "$80.00",
+    slug: "light",
+    image: "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395457099-vvrhh55b.jpg",
+    status: "in_stock",
+    quantity: 1,
+    material: "Brass 3 x 2.75 inches, silk fabric, Rumi poems",
+    gallery: [
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395457099-vvrhh55b.jpg",
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395457099-x5md4ecw.jpg",
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395482974-o9tympnn.jpg",
+    ],
+  },
+  {
+    id: "rain",
+    name: "Rain",
+    price: "$80.00",
+    slug: "rain",
+    image: "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395482975-j5ougze7.jpg",
+    status: "in_stock",
+    quantity: 2,
+    material: "Brass 2.5 x 3.5 inches, silk fabric, Rumi poems",
+    gallery: [
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395482975-j5ougze7.jpg",
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395482976-e2f3wcix.jpg",
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395482976-r5wk2dbo.jpg",
+    ],
+  },
+  {
+    id: "eshgh-2",
+    name: "Eshgh",
+    price: "$80.00",
+    slug: "eshgh-2",
+    image: "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395482978-aa6goppt.jpg",
+    status: "in_stock",
+    quantity: 1,
+    material: "Brass 2.25 x 3 inches, silk fabric, Rumi poems",
+    gallery: [
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395482978-aa6goppt.jpg",
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395512821-txu0kbas.jpg",
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395512823-l90tnelm.jpg",
+    ],
+  },
+  {
+    id: "light-2",
+    name: "Light-2",
+    price: "$80.00",
+    slug: "light-2",
+    image: "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395512824-60uqv3mv.jpg",
+    status: "in_stock",
+    quantity: 3,
+    material: "Brass 2.5 x 2.5 inches, silk fabric, Rumi poems",
+    gallery: [
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395512824-60uqv3mv.jpg",
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395512824-7uewiiga.jpg",
+      "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395512825-7xuchaai.jpg",
+    ],
+  },
 ];
 
 export const SECONDARY_IMAGES_MAP: Record<number, string> = {
@@ -607,6 +758,11 @@ export const ADDITIONAL_IMAGES_MAP: Record<number, string[]> = {
 };
 
 export function getProductImages(index: number, primaryImage: string): string[] {
+  const prod = ACCESSORIES_PRODUCTS[index];
+  if (prod && prod.gallery && prod.gallery.length > 0) {
+    return prod.gallery;
+  }
+
   const list: string[] = [primaryImage];
 
   const secondary = SECONDARY_IMAGES_MAP[index];

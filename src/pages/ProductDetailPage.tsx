@@ -240,6 +240,25 @@ export default function ProductDetailPage() {
                     <span>Free US shipping • Secure checkout</span>
                   </div>
                 </>
+              ) : !isSoldOut ? (
+                <>
+                  <a
+                    href={`mailto:atoosarty@gmail.com?subject=${encodeURIComponent(`Inquiry regarding ${product.name}`)}`}
+                    className="btn-primary w-full py-4 text-center justify-center text-base font-mono uppercase tracking-wider flex items-center gap-2 shadow-md hover:shadow-lg transition-all"
+                  >
+                    <span>Inquire by email</span>
+                    <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M4 4h8v8M12 4L4 12" />
+                    </svg>
+                  </a>
+
+                  <div className="flex items-center justify-center gap-2 text-xs font-mono text-muted-foreground pt-1">
+                    <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 text-emerald-600" fill="none" stroke="currentColor" strokeWidth="1.5">
+                      <path d="M2.5 8.5l3.5 3.5 7.5-7.5" />
+                    </svg>
+                    <span>Free US shipping • Direct inquiry</span>
+                  </div>
+                </>
               ) : (
                 <div className="w-full py-4 px-6 rounded-full bg-muted/40 border border-border/60 text-center font-mono text-sm uppercase tracking-wider text-muted-foreground/80 cursor-not-allowed select-none">
                   Sold out
