@@ -533,6 +533,7 @@ export const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     status: "in_stock",
     quantity: 3,
     material: "Brass diameter 2.5 inches, silk fabric",
+    stripeUrl: "https://buy.stripe.com/7sYdRb50j2fEcO75cn8bS0q",
     gallery: [
       "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395348410-5iz35568.jpg",
       "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395348411-f87hoxlu.jpg",
@@ -548,6 +549,7 @@ export const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     status: "in_stock",
     quantity: 3,
     material: "Brass 2.5 x 3.5 inches, silk fabric, Rumi poem",
+    stripeUrl: "https://buy.stripe.com/dRm9AVdwP3jIg0j0W78bS0r",
     gallery: [
       "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395348412-5wrjiy36.jpg",
       "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395348413-1q5p1z9q.jpg",
@@ -563,6 +565,7 @@ export const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     status: "in_stock",
     quantity: 7,
     material: "Brass 2 x 2.75 inches, silk fabric",
+    stripeUrl: "https://buy.stripe.com/fZu6oJboHdYm9BVawH8bS0s",
     gallery: [
       "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395385230-v774k5h1.jpg",
       "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395385230-414h9rsv.jpg",
@@ -578,6 +581,7 @@ export const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     status: "in_stock",
     quantity: 2,
     material: "Brass 2 x 2 inches, silk fabric, Rumi poems",
+    stripeUrl: "https://buy.stripe.com/00w5kF1O71bA8xR9sD8bS0t",
     gallery: [
       "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395385232-km5e4wbj.jpg",
       "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395411609-3zf5ldp7.jpg",
@@ -593,6 +597,7 @@ export const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     status: "in_stock",
     quantity: 2,
     material: "Brass 3 x 2.75 inches, silk fabric, Rumi poems",
+    stripeUrl: "https://buy.stripe.com/5kQfZjgJ15rQdSb9sD8bS0u",
     gallery: [
       "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395411611-akefk79b.jpg",
       "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395411612-15f3g37d.jpg",
@@ -608,6 +613,7 @@ export const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     status: "in_stock",
     quantity: 1,
     material: "Brass 1.75 x 2.75 inches, silk fabric",
+    stripeUrl: "https://buy.stripe.com/bJebJ38cvdYm6pJfR18bS0v",
     gallery: [
       "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395457096-kaogcwgc.jpg",
       "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395457098-zs4y8efi.jpg",
@@ -623,6 +629,7 @@ export const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     status: "in_stock",
     quantity: 1,
     material: "Brass 3 x 2.75 inches, silk fabric, Rumi poems",
+    stripeUrl: "https://buy.stripe.com/cNi00lfEX4nM8xRgV58bS0w",
     gallery: [
       "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395457099-vvrhh55b.jpg",
       "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395457099-x5md4ecw.jpg",
@@ -638,6 +645,7 @@ export const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     status: "in_stock",
     quantity: 2,
     material: "Brass 2.5 x 3.5 inches, silk fabric, Rumi poems",
+    stripeUrl: "https://buy.stripe.com/bJedRbfEX4nM01l5cn8bS0x",
     gallery: [
       "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395482975-j5ougze7.jpg",
       "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395482976-e2f3wcix.jpg",
@@ -653,6 +661,7 @@ export const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     status: "in_stock",
     quantity: 1,
     material: "Brass 2.25 x 3 inches, silk fabric, Rumi poems",
+    stripeUrl: "https://buy.stripe.com/28E7sN50j3jI3dxfR18bS0y",
     gallery: [
       "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395482978-aa6goppt.jpg",
       "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395512821-txu0kbas.jpg",
@@ -668,6 +677,7 @@ export const ACCESSORIES_PRODUCTS: AccessoryProduct[] = [
     status: "in_stock",
     quantity: 3,
     material: "Brass 2.5 x 2.5 inches, silk fabric, Rumi poems",
+    stripeUrl: "https://buy.stripe.com/14A4gB1O73jIbK3awH8bS0z",
     gallery: [
       "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395512824-60uqv3mv.jpg",
       "https://storage.googleapis.com/webild/users/user_3LrQu7KhvOdNTz26Cf2WU58QYZb/uploaded-1797395512824-7uewiiga.jpg",

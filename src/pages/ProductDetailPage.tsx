@@ -233,6 +233,13 @@ export default function ProductDetailPage() {
                     </svg>
                   </a>
 
+                  <a
+                    href={`mailto:atoosarty@gmail.com?subject=${encodeURIComponent(`Inquiry regarding ${product.name}`)}`}
+                    className="text-xs font-mono text-center text-muted-foreground hover:text-foreground underline underline-offset-4 transition-colors pt-1"
+                  >
+                    Questions? Inquire by email (atoosarty@gmail.com)
+                  </a>
+
                   <div className="flex items-center justify-center gap-2 text-xs font-mono text-muted-foreground pt-1">
                     <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 text-emerald-600" fill="none" stroke="currentColor" strokeWidth="1.5">
                       <path d="M2.5 8.5l3.5 3.5 7.5-7.5" />
